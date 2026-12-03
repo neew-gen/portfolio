@@ -1,0 +1,397 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Sofia Sans', sans-serif;
+  --font-display: 'Sofia Sans Extra Condensed', 'Sofia Sans', sans-serif;
+
+  --color-ink: #1d2021;
+  --color-concrete: #b9bab4;
+  --color-concrete-light: #d6d7d2;
+  --color-concrete-dark: #484b49;
+  --color-concrete-mid: #a3a49e;
+  --color-concrete-shade: #73756f;
+  --color-sky: #17508f;
+  --color-signal: #cf2e17;
+  --color-lamp: #f6b92b;
+  --color-glass: #22343d;
+  --color-glass-dark: #0f181c;
+  --color-glass-text: #a9bcc4;
+
+  --text-display: clamp(4.5rem, 13vw, 12rem);
+  --text-display--line-height: 0.8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html:has(.skill-note:popover-open) {
+    overflow: hidden;
+    background: var(--color-ink);
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background: var(--color-concrete);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-wrap: break-word;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-color, var(--color-ink));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-lamp);
+    color: var(--color-ink);
+  }
+
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Phones keep their own thin overlay scrollbar */
+  @media (hover: hover) and (pointer: fine) {
+    ::-webkit-scrollbar {
+      width: 16px;
+      height: 16px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--scrollbar-track, var(--color-ink));
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-concrete-mid);
+      box-shadow: inset -5px -5px 0 var(--color-concrete-shade);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-concrete-light);
+    }
+
+    ::-webkit-scrollbar-thumb:active {
+      background: var(--color-lamp);
+    }
+
+    /* Firefox can only recolor it. In Chrome this property would switch off the styles above */
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-color: var(--color-concrete-mid) var(--scrollbar-track, var(--color-ink));
+      }
+    }
+  }
+}
+
+@layer components {
+  .concrete {
+    background-color: var(--color-concrete);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .11 0 0 0 0 .11 0 0 0 .6 -.22'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .hero-sky {
+    background: linear-gradient(to bottom, var(--color-sky), #3c82bd);
+  }
+
+  .hero-podium {
+    box-shadow: inset 0 10px 0 var(--color-concrete-light);
+  }
+
+  .hero-name {
+    font-size: 26.7cqw;
+    line-height: 0.8;
+  }
+
+  .slab-button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.25rem;
+    font-size: 1.125rem;
+    font-weight: 800;
+    box-shadow: 0 6px 0 rgb(0 0 0 / 0.35);
+    transition:
+      transform 120ms,
+      box-shadow 120ms;
+  }
+
+  .slab-button:hover {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 rgb(0 0 0 / 0.35);
+  }
+
+  .slab-button:active {
+    transform: translateY(6px);
+    box-shadow: none;
+  }
+
+  .building-strip {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1.25rem;
+    --scrollbar-track: var(--color-concrete-dark);
+  }
+
+  .building-strip > li {
+    scroll-snap-align: start;
+  }
+
+  .facade-fins {
+    background-image:
+      linear-gradient(to bottom, transparent 0 84px, var(--color-concrete-dark) 84px 100px),
+      linear-gradient(
+        to right,
+        var(--color-concrete) 0 14px,
+        var(--color-concrete-shade) 14px 26px,
+        var(--color-glass-dark) 26px 38px,
+        var(--color-glass) 38px
+      );
+    background-size:
+      100% 100px,
+      56px 100%;
+    background-repeat: repeat, round;
+  }
+
+  .facade-bands {
+    background-image:
+      linear-gradient(
+        to bottom,
+        var(--color-concrete) 0 6px,
+        var(--color-concrete-mid) 6px 40px,
+        var(--color-concrete-shade) 40px 46px,
+        var(--color-glass-dark) 46px 58px,
+        transparent 58px
+      ),
+      linear-gradient(to right, var(--color-glass-dark) 0 4px, var(--color-glass) 4px);
+    background-size:
+      100% 80px,
+      48px 80px;
+  }
+
+  .night-sky {
+    background:
+      linear-gradient(to top, #2b2e2d 0 48px, var(--color-concrete-mid) 48px 56px, transparent 56px),
+      linear-gradient(to bottom, var(--color-ink), #1f4466);
+  }
+
+  .house {
+    --house-depth: 0px;
+    position: relative;
+    margin-right: var(--house-depth);
+    padding-bottom: 56px;
+  }
+
+  .house-parapet {
+    height: 30px;
+    background: linear-gradient(
+      to bottom,
+      var(--color-concrete-mid) 0 8px,
+      var(--color-concrete-shade) 8px 24px,
+      var(--color-ink) 24px
+    );
+  }
+
+  .house-panel {
+    position: relative;
+    padding: 0.625rem 0.625rem 1.75rem;
+    background:
+      linear-gradient(
+          to right,
+          transparent 24%,
+          rgb(0 0 0 / 0.18) 24% 25.5%,
+          transparent 25.5% 31%,
+          rgb(0 0 0 / 0.12) 31% 32%,
+          transparent 32% 58%,
+          rgb(0 0 0 / 0.15) 58% 59.5%,
+          transparent 59.5%
+        )
+        bottom / 100% 2.75rem no-repeat,
+      linear-gradient(to bottom, transparent 60%, rgb(0 0 0 / 0.14)),
+      #817c70;
+    box-shadow:
+      inset -2px 0 0 #57544c,
+      inset 0 -3px 0 #57544c;
+  }
+
+  .house-panel:nth-child(5n + 2) {
+    background-color: #8b8679;
+  }
+
+  .house-panel:nth-child(7n + 3) {
+    background-color: #77736a;
+  }
+
+  .house-window {
+    padding: 5px;
+    border-radius: 1.125rem;
+    background: linear-gradient(135deg, #e6e1d5 50%, var(--color-concrete-mid) 50%);
+    box-shadow: 5px 7px 0 rgb(0 0 0 / 0.42);
+  }
+
+  .house-glass {
+    position: relative;
+    display: grid;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    place-content: center;
+    justify-items: center;
+    gap: 0.375rem;
+    overflow: hidden;
+    padding: var(--blind-height) 0.25rem 0;
+    border: 3px solid var(--color-ink);
+    border-radius: 0.875rem;
+    /* Firefox clips the blind slightly below the border, the light would show through the gap */
+    background: linear-gradient(var(--color-ink), var(--color-ink)) top / 100% var(--blind-height) no-repeat border-box;
+    text-align: center;
+    transition:
+      background-color 250ms,
+      color 250ms;
+  }
+
+  .house-glass::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--blind-height);
+    border-bottom: 3px solid var(--color-ink);
+    background: repeating-linear-gradient(to bottom, #b9b3a5 0 5px, #8d887c 5px 7px);
+    content: '';
+  }
+
+  .house-glass::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgb(0 0 0 / 0.2) 0 3%,
+      rgb(0 0 0 / 0.08) 3% 6%,
+      rgb(0 0 0 / 0.2) 6% 9%,
+      transparent 9% 91%,
+      rgb(0 0 0 / 0.2) 91% 94%,
+      rgb(0 0 0 / 0.08) 94% 97%,
+      rgb(0 0 0 / 0.2) 97%
+    );
+    content: '';
+  }
+
+  .house-ground {
+    border-top: 10px solid var(--color-concrete-mid);
+    background: linear-gradient(
+        to right,
+        var(--color-concrete-shade) 0 18px,
+        var(--color-concrete-dark) 18px 26px,
+        var(--color-glass-dark) 26px
+      )
+      0 0 / 112px 100% round;
+  }
+
+  .house-hint-button {
+    anchor-name: --house-hint;
+  }
+
+  .house-hint {
+    width: min(24rem, 100vw - 2.5rem);
+    margin: auto;
+    box-shadow: 0 6px 0 rgb(0 0 0 / 0.35);
+  }
+
+  @supports (position-area: bottom) {
+    .house-hint {
+      inset: auto;
+      margin: 0.75rem 1.25rem;
+      position-anchor: --house-hint;
+      position-area: bottom;
+    }
+  }
+
+  .floor {
+    border-top: 14px solid var(--color-ink);
+  }
+}
+
+@media (width >= 48rem) {
+  .building-strip {
+    scroll-padding-inline: 2.5rem;
+  }
+
+  .house {
+    --house-depth: 56px;
+  }
+
+  .house::after {
+    position: absolute;
+    top: 6rem;
+    bottom: 56px;
+    left: 100%;
+    width: var(--house-depth);
+    background: linear-gradient(to bottom, #55534c, #3d3c38);
+    clip-path: polygon(0 0, 100% 40px, 100% 100%, 0 100%);
+    content: '';
+  }
+
+  .house-panel {
+    padding: 1.125rem 1.125rem 2.75rem;
+  }
+
+  .house-window {
+    padding: 8px;
+    border-radius: 1.75rem;
+  }
+
+  .house-glass {
+    border-width: 4px;
+    border-radius: 1.25rem;
+  }
+}
+
+@media (width >= 60rem) {
+  .hero-name {
+    color: #ecece6;
+    font-size: min(17.5vw, 50svh);
+    line-height: 0.715;
+    translate: 0 0.045em;
+    text-shadow:
+      2px 1px 0 var(--color-concrete-shade),
+      4px 2px 0 var(--color-concrete-shade),
+      6px 3px 0 var(--color-concrete-shade),
+      8px 4px 0 var(--color-concrete-shade),
+      10px 5px 0 var(--color-concrete-shade);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-tower > g:first-child {
+    animation: toblerone-rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .hero-tower > g:not(:first-child) {
+    animation: toblerone-push-out 450ms 750ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @keyframes toblerone-rise {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes toblerone-push-out {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

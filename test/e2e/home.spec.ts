@@ -1,0 +1,298 @@
+import { expect, test } from '@playwright/test'
+
+const collectErrors = (page: import('@playwright/test').Page) => {
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (['error', 'warning'].includes(message.type())) errors.push(message.text())
+  })
+  page.on('pageerror', (error) => errors.push(error.message))
+  return errors
+}
+
+test.describe('visitor with a Russian browser', () => {
+  test.use({ locale: 'ru-RU' })
+
+  test('gets the Russian page and keeps a manual choice of English', async ({ page }) => {
+    const errors = collectErrors(page)
+    await page.goto('/')
+    await expect(page).toHaveURL(/\/ru\/?$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Геннадий')
+
+    await page.getByRole('link', { name: 'English' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gennadiy')
+
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gennadiy')
+    await expect(page).not.toHaveURL(/\/ru/)
+    expect(errors).toEqual([])
+  })
+
+  test('reaches every section from the menu on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.goto('/ru')
+    for (const [link, heading] of [
+      ['Проекты', 'Проекты'],
+      ['Навыки', 'Навыки'],
+      ['Опыт', 'Опыт'],
+      ['Контакты', 'Контакты'],
+    ]) {
+      await page.getByRole('navigation', { name: 'Разделы страницы' }).getByRole('link', { name: link }).click()
+      await expect(page.getByRole('heading', { level: 2, name: heading })).toBeInViewport()
+    }
+  })
+
+  test('has no horizontal scroll', async ({ page }) => {
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto('/ru')
+      await page.evaluate(() => document.fonts.ready)
+      const contentWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+      expect(contentWidth, `viewport ${width}`).toBeLessThanOrEqual(width)
+    }
+  })
+
+  test('sees the name, the role, the lead and the way to projects without scrolling', async ({ page }) => {
+    for (const viewport of [
+      { width: 1440, height: 900 },
+      { width: 1280, height: 800 },
+      { width: 1024, height: 768 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await page.goto('/ru')
+      await page.evaluate(() => document.fonts.ready)
+      await expect(page.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 0.99 })
+      await expect(page.getByText('Fullstack-разработчик', { exact: true })).toBeInViewport({ ratio: 0.99 })
+      const lead = page.getByText('Люблю Vue.js')
+      await expect(lead).toBeInViewport({ ratio: 0.99 })
+      const leadWidth = await lead.evaluate((element) => element.getBoundingClientRect().width)
+      expect(leadWidth, `lead width at ${viewport.width}`).toBeGreaterThan(300)
+      await expect(page.getByRole('link', { name: 'Смотреть проекты' })).toBeInViewport({ ratio: 0.99 })
+    }
+  })
+
+  test('keeps the name on one line when a scrollbar takes part of the window', async ({ page }) => {
+    await page.goto('/ru')
+    await page.addStyleTag({ content: 'body { margin-right: 16px }' })
+    await page.evaluate(() => document.fonts.ready)
+
+    for (const width of [320, 390, 500, 767, 768, 959]) {
+      await page.setViewportSize({ width, height: 800 })
+      const lines = await page.getByRole('heading', { level: 1 }).evaluate((heading) => {
+        const range = document.createRange()
+        range.selectNodeContents(heading)
+        return new Set([...range.getClientRects()].map(({ top }) => top)).size
+      })
+      expect(lines, `viewport ${width}`).toBe(1)
+    }
+  })
+
+  test('stays on the Russian page when cookies are blocked', async ({ page }) => {
+    const errors = collectErrors(page)
+    await page.addInitScript(() => {
+      Object.defineProperty(document, 'cookie', { get: () => '', set: () => {} })
+    })
+    await page.goto('/')
+    await expect(page).toHaveURL(/\/ru\/?$/)
+    await page.getByRole('link', { name: 'English' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gennadiy')
+    expect(errors).toEqual([])
+  })
+})
+
+test.describe('visitor with a Serbian browser', () => {
+  test.use({ locale: 'sr-RS' })
+
+  test('gets the English page and keeps a manual choice of Russian', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gennadiy')
+
+    await page.getByRole('link', { name: 'Русский' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Геннадий')
+
+    await page.goto('/')
+    await expect(page).toHaveURL(/\/ru\/?$/)
+  })
+})
+
+test.describe('visitor with an English browser', () => {
+  test.use({ locale: 'en-US' })
+
+  test('stays on the English page and lights the chosen skill group', async ({ page }) => {
+    const errors = collectErrors(page)
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gennadiy')
+
+    const backend = page.getByRole('button', { name: 'Backend' })
+    await expect(async () => {
+      await backend.click()
+      await expect(backend).toHaveAttribute('aria-pressed', 'true', { timeout: 500 })
+    }).toPass()
+    await expect(page.getByRole('button', { name: 'NestJS' })).toHaveAttribute('data-lit', 'true')
+    await expect(page.getByRole('button', { name: 'Pinia' })).toHaveAttribute('data-lit', 'false')
+    expect(errors).toEqual([])
+  })
+
+  test('can open the game, its Telegram channel and bot, and write to the owner', async ({ page }) => {
+    await page.goto('/')
+    for (const [name, url] of [
+      ['Open the game', 'https://castlekeepersgame.com'],
+      ['Telegram channel', 'https://t.me/castle_keepers'],
+      ['Telegram bot', 'https://t.me/CastleKeepersBot'],
+      ['@gena1337', 'https://t.me/gena1337'],
+      ['neew-gen', 'https://github.com/neew-gen'],
+      ['tretyakovgennadi@yandex.ru', 'mailto:tretyakovgennadi@yandex.ru'],
+    ] as const) {
+      await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', url)
+    }
+  })
+
+  test('can open the source code of the library and of this site', async ({ page }) => {
+    await page.goto('/')
+    for (const [project, url] of [
+      ['vue-use-api-call', 'https://github.com/neew-gen/vue-use-api-call'],
+      ['This site', 'https://github.com/neew-gen/portfolio'],
+    ] as const) {
+      const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: project }) })
+      await expect(card.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', url)
+    }
+  })
+
+  test('sees the game screen in the language of the page', async ({ page }) => {
+    for (const [path, name, file] of [
+      ['/', 'Castle Keepers: main screen', 'castle-keepers-en'],
+      ['/ru', 'Castle Keepers: главный экран', 'castle-keepers-ru'],
+    ] as const) {
+      await page.goto(path)
+      const screenshot = page.getByRole('img', { name })
+      await screenshot.scrollIntoViewIfNeeded()
+      await expect.poll(() => screenshot.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+      await expect(screenshot).toHaveAttribute('src', new RegExp(file))
+    }
+  })
+
+  test('shows visited Belgrade buildings first and lets scroll to the planned ones', async ({ page }) => {
+    const errors = collectErrors(page)
+    await page.goto('/')
+    const strip = page.getByRole('list', { name: 'I live in Belgrade' })
+    const statuses = await strip.getByText(/^(Visited|Planned),/).allInnerTexts()
+    expect(statuses.map((status) => status.startsWith('Visited'))).toEqual([true, true, ...Array(5).fill(false)])
+
+    await expect(strip.getByRole('img', { name: /Toblerone/ })).toHaveCSS('filter', 'none')
+    await expect(strip.getByRole('img', { name: /Blok 23/ })).toHaveCSS('filter', 'grayscale(1)')
+
+    const last = strip.getByRole('heading', { name: 'Blok 23' })
+    await expect(last).not.toBeInViewport()
+    await last.scrollIntoViewIfNeeded()
+    await expect(last).toBeInViewport()
+
+    for (const photo of await strip.locator('img').all()) {
+      await photo.scrollIntoViewIfNeeded()
+      await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+    }
+    expect(errors).toEqual([])
+  })
+
+  test('scrolls the buildings with the arrows', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'phones scroll the strip with a finger')
+    await page.goto('/')
+    const strip = page.getByRole('list', { name: 'I live in Belgrade' })
+    const position = () => strip.evaluate((element) => element.scrollLeft)
+
+    await expect(async () => {
+      await page.getByRole('button', { name: 'Forward' }).click()
+      await expect.poll(position, { timeout: 1000 }).toBeGreaterThan(0)
+    }).toPass()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
+    await page.getByRole('button', { name: 'Back', exact: true }).click()
+    await expect.poll(position).toBe(0)
+  })
+
+  test('chooses a skill group with the keyboard', async ({ page, browserName }) => {
+    const nextControl = browserName === 'webkit' ? 'Alt+Tab' : 'Tab'
+    await page.goto('/')
+    const all = page.getByRole('button', { name: 'All', exact: true })
+    const backend = page.getByRole('button', { name: 'Backend' })
+    await all.focus()
+    await page.keyboard.press(nextControl)
+    await page.keyboard.press(nextControl)
+    await expect(backend).toBeFocused()
+    await expect(backend).toHaveCSS('outline-style', 'solid')
+    await expect(async () => {
+      await page.keyboard.press('Enter')
+      await expect(backend).toHaveAttribute('aria-pressed', 'true', { timeout: 500 })
+    }).toPass()
+  })
+
+  test('sees a still first screen with reduced motion', async ({ page }) => {
+    const animatedCount = () =>
+      page.evaluate(
+        () =>
+          [...document.querySelectorAll('*')].filter((item) => getComputedStyle(item).animationName !== 'none').length,
+      )
+    await page.goto('/')
+    expect(await animatedCount()).toBeGreaterThan(0)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    expect(await animatedCount()).toBe(0)
+  })
+
+  test('returns home from a missing page', async ({ page }) => {
+    for (const [path, title, button, name] of [
+      ['/missing', 'This page does not exist', 'Go to the home page', 'Gennadiy'],
+      ['/ru/missing', 'Такой страницы нет', 'На главную', 'Геннадий'],
+    ] as const) {
+      await page.goto(path)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
+      await page.getByRole('button', { name: button }).click()
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
+    }
+  })
+
+  test('opens external links in a new tab and keeps the rest in place', async ({ page }) => {
+    await page.goto('/')
+    const external = page.locator('a[href^="https://"]')
+    expect(await external.count()).toBeGreaterThan(0)
+    for (const link of await external.all()) await expect(link).toHaveAttribute('target', '_blank')
+    await expect(page.locator('a[target="_blank"]:not([href^="https://"])')).toHaveCount(0)
+  })
+
+  test('explains the building behind the question mark', async ({ page }) => {
+    await page.goto('/')
+    const hint = page.getByText('This is Televizorka')
+    await expect(hint).toBeHidden()
+    await page.getByRole('button', { name: 'What is this building?' }).click()
+    await expect(hint).toBeInViewport({ ratio: 1 })
+    await page.keyboard.press('Escape')
+    await expect(hint).toBeHidden()
+  })
+
+  test('opens a note about a skill and closes it', async ({ page }) => {
+    await page.goto('/')
+    const note = page.getByText('A breath of fresh air after Vuex.')
+    const pinia = page.getByRole('button', { name: 'Pinia' })
+    await expect(note).toBeHidden()
+    await expect(pinia).toHaveCSS('cursor', 'pointer')
+
+    await pinia.click()
+    await expect(note).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('html')).toHaveCSS('overflow-y', 'hidden')
+    await page.getByRole('button', { name: 'Close' }).click()
+    await expect(page.locator('html')).toHaveCSS('overflow-y', 'visible')
+    await expect(note).toBeHidden()
+
+    await pinia.press('Enter')
+    await expect(note).toBeVisible()
+    await page.mouse.click(5, 5)
+    await expect(note).toBeHidden()
+
+    await pinia.press('Enter')
+    await expect(note).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(note).toBeHidden()
+  })
+
+  test('opens a Russian link in Russian', async ({ page }) => {
+    await page.goto('/ru')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Геннадий')
+  })
+})

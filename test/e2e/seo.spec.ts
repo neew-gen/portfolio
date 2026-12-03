@@ -1,0 +1,42 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ javaScriptEnabled: false })
+
+for (const { path, lang, name } of [
+  { path: '/', lang: 'en-US', name: 'Gennadiy' },
+  { path: '/ru', lang: 'ru-RU', name: 'Геннадий' },
+]) {
+  test(`gives crawlers the full ${lang} page without JavaScript`, async ({ page, request }) => {
+    await page.goto(path)
+    const attribute = (selector: string, attributeName: string) =>
+      page.locator(selector).evaluate((element, key) => element.getAttribute(key) ?? '', attributeName)
+    const pathOf = (url: string) => new URL(url).pathname
+
+    await expect(page.locator('html')).toHaveAttribute('lang', lang)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
+    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(5)
+    expect(await page.title()).toContain(name)
+    expect((await attribute('meta[name="description"]', 'content')).length).toBeGreaterThan(70)
+
+    expect(pathOf(await attribute('link[rel="canonical"]', 'href'))).toBe(path)
+    expect(pathOf(await attribute('link[hreflang="en"]', 'href'))).toBe('/')
+    expect(pathOf(await attribute('link[hreflang="ru"]', 'href'))).toBe('/ru')
+    expect(pathOf(await attribute('link[hreflang="x-default"]', 'href'))).toBe('/')
+
+    const image = await request.get(pathOf(await attribute('meta[property="og:image"]', 'content')))
+    expect(image.headers()['content-type']).toBe('image/png')
+
+    const schema = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '')
+    expect(schema['@graph']).toContainEqual(expect.objectContaining({ '@type': 'Person', name }))
+  })
+}
+
+test('publishes robots.txt and a sitemap with both languages', async ({ request }) => {
+  expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: ')
+  for (const [file, path] of [
+    ['en-US', '/'],
+    ['ru-RU', '/ru'],
+  ]) {
+    expect(await (await request.get(`/__sitemap__/${file}.xml`)).text()).toMatch(new RegExp(`<loc>[^<]+${path}</loc>`))
+  }
+})
