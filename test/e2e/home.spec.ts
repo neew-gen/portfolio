@@ -87,6 +87,14 @@ test.describe('visitor with a Russian browser', () => {
     }
   })
 
+  test('gets English even when the switch is clicked before the scripts load', async ({ page }) => {
+    await page.route('**/_nuxt/*.js', (route) => route.abort())
+    await page.goto('/ru')
+    await page.getByRole('link', { name: 'English' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Gennadiy')
+    await expect(page).not.toHaveURL(/\/ru/)
+  })
+
   test('stays on the Russian page when cookies are blocked', async ({ page }) => {
     const errors = collectErrors(page)
     await page.addInitScript(() => {

@@ -17,6 +17,7 @@ export default {
     contacts: 'Contacts',
   },
   localeSwitch: 'Site language',
+  music: { toggle: 'Sound of tower blocks', player: 'Bandcamp player: Molchat Doma, “Sudno”' },
   home: {
     hero: {
       name: 'Gennadiy',
@@ -28,7 +29,7 @@ export default {
     },
     belgrade: {
       title: 'I live in Belgrade',
-      lead: 'I like this city, and it inspired this site. I’ve been to {visited} of {total} tower blocks, the grey ones are next.',
+      lead: 'I like this city, and it inspired this site. I’ve been to {visited}\u00A0of\u00A0{total}\u00A0tower\u00A0blocks, the grey ones are next.',
       back: 'Back',
       forward: 'Forward',
       visited: 'Visited',

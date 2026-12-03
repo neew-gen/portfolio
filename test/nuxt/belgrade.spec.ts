@@ -8,7 +8,9 @@ describe('HomeBelgrade', () => {
     const visited = BUILDINGS.filter(({ isVisited }) => isVisited)
     const statuses = wrapper.findAll('li').map((item) => (item.text().includes('Visited') ? 'visited' : 'planned'))
 
-    expect(wrapper.text()).toContain(`I’ve been to ${visited.length} of ${BUILDINGS.length} tower blocks`)
+    expect(wrapper.text()).toContain(
+      `I’ve been to ${visited.length}\u00A0of\u00A0${BUILDINGS.length}\u00A0tower\u00A0blocks`,
+    )
     expect(statuses).toEqual([
       ...visited.map(() => 'visited'),
       ...Array(BUILDINGS.length - visited.length).fill('planned'),

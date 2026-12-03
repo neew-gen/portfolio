@@ -36,10 +36,21 @@ export default defineNuxtConfig({
   eslint: { config: { stylistic: false } },
 
   fonts: {
-    defaults: { subsets: ['cyrillic', 'latin'], styles: ['normal'] },
+    defaults: {
+      subsets: ['cyrillic', 'latin'],
+      styles: ['normal'],
+      preload: { subsets: ['cyrillic', 'latin'] },
+    },
     families: [
       { name: 'Sofia Sans', provider: 'google', weights: ['400 800'], global: true },
-      { name: 'Sofia Sans Extra Condensed', provider: 'google', weights: ['800 900'], global: true },
+      // Big titles wait for the font: in a fallback font they would jump in size
+      {
+        name: 'Sofia Sans Extra Condensed',
+        provider: 'google',
+        weights: ['800 900'],
+        display: 'block',
+        global: true,
+      },
     ],
   },
 

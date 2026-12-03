@@ -1,12 +1,17 @@
 <script setup lang="ts">
-const { locale, t } = useI18n()
+const { defaultLocale, locale, locales, t } = useI18n()
 
 const title = computed(() => t('seo.title'))
 const description = computed(() => t('seo.description'))
 
 useHead({ titleTemplate: null })
-if (import.meta.server && locale.value === 'en') {
-  useHead({ script: [{ key: 'locale-redirect', innerHTML: LOCALE_REDIRECT_SCRIPT, tagPriority: 'critical' }] })
+if (import.meta.server && locale.value === defaultLocale) {
+  const prefixedLocales = locales.value.map(({ code }) => code).filter((code) => code !== defaultLocale)
+  useHead({
+    script: [
+      { key: 'locale-redirect', innerHTML: createLocaleRedirectScript(prefixedLocales), tagPriority: 'critical' },
+    ],
+  })
 }
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'profile' })
 useSchemaOrg([

@@ -18,6 +18,7 @@ const { t } = useI18n()
         {{ t(`nav.${section}`) }}
       </a>
     </nav>
-    <LayoutLocaleSwitch class="ml-auto" />
+    <LayoutMusicPlayer class="-ml-3 md:ml-auto" />
+    <LayoutLocaleSwitch class="md:ml-3" />
   </header>
 </template>
