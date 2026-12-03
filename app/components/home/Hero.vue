@@ -7,18 +7,18 @@ const { t } = useI18n()
     <div class="relative min-h-80 flex-1">
       <HomeTobleroneTower
         :title="t('home.hero.towerAlt')"
-        class="hero-tower absolute bottom-0 left-1/2 h-[calc(100%-7.5rem)] w-auto -translate-x-1/2 md:h-[calc(100%-5rem)] min-[60rem]:right-[5%] min-[60rem]:left-auto min-[60rem]:h-[calc(100%-6rem)] min-[60rem]:translate-x-0"
+        class="hero-tower absolute right-[5%] bottom-0 h-[min(100%-7.5rem,50vw)] w-auto min-[60rem]:h-[calc(100%-6rem)]"
       />
     </div>
 
-    <div class="concrete hero-podium @container relative px-5 pt-6 pb-10 md:px-10 min-[60rem]:pt-16">
-      <h1
-        class="hero-name font-display font-black uppercase min-[60rem]:absolute min-[60rem]:bottom-full min-[60rem]:left-10"
-      >
+    <div class="concrete hero-podium relative px-5 pt-10 pb-10 md:px-10 min-[60rem]:pt-16">
+      <h1 class="hero-name font-display absolute bottom-full left-5 font-black uppercase md:left-10">
         {{ t('home.hero.name') }}
       </h1>
-      <div class="mt-5 grid grid-cols-1 gap-6 min-[60rem]:mt-0 min-[60rem]:grid-cols-[1fr_auto] min-[60rem]:gap-x-14">
-        <p class="font-display text-5xl leading-none font-black uppercase min-[60rem]:col-span-2 min-[60rem]:text-6xl">
+      <div class="grid grid-cols-1 gap-6 min-[60rem]:grid-cols-[1fr_auto] min-[60rem]:gap-x-14">
+        <p
+          class="font-display text-4xl leading-none font-black uppercase md:text-5xl min-[60rem]:col-span-2 min-[60rem]:text-6xl"
+        >
           {{ t('home.hero.role') }}
         </p>
         <p class="max-w-[52ch] text-lg leading-snug whitespace-pre-line min-[60rem]:text-xl">

@@ -205,7 +205,7 @@ const ru: typeof en = {
       },
     },
     contacts: {
-      title: 'Контакты',
+      title: 'Давайте строить',
       fullName: 'Геннадий Третьяков',
       telegram: 'Телеграм',
       github: 'GitHub',

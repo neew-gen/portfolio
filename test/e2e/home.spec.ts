@@ -34,7 +34,7 @@ test.describe('visitor with a Russian browser', () => {
       ['Проекты', 'Проекты'],
       ['Навыки', 'Навыки'],
       ['Опыт', 'Опыт'],
-      ['Контакты', 'Контакты'],
+      ['Контакты', 'Давайте строить'],
     ]) {
       await page.getByRole('navigation', { name: 'Разделы страницы' }).getByRole('link', { name: link }).click()
       await expect(page.getByRole('heading', { level: 2, name: heading })).toBeInViewport()

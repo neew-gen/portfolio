@@ -206,7 +206,7 @@ export default {
       },
     },
     contacts: {
-      title: 'Contacts',
+      title: 'Let’s build',
       fullName: 'Gennadiy Tretyakov',
       telegram: 'Telegram',
       github: 'GitHub',

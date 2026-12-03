@@ -106,8 +106,17 @@
   }
 
   .hero-name {
-    font-size: 26.7cqw;
-    line-height: 0.8;
+    --name-depth: max(0.009em, 0.75px);
+    color: #ecece6;
+    font-size: 15.5vw;
+    line-height: 0.715;
+    translate: 0 0.045em;
+    text-shadow:
+      calc(var(--name-depth) * 1) calc(var(--name-depth) * 0.5) 0 var(--color-concrete-shade),
+      calc(var(--name-depth) * 2) calc(var(--name-depth) * 1) 0 var(--color-concrete-shade),
+      calc(var(--name-depth) * 3) calc(var(--name-depth) * 1.5) 0 var(--color-concrete-shade),
+      calc(var(--name-depth) * 4) calc(var(--name-depth) * 2) 0 var(--color-concrete-shade),
+      calc(var(--name-depth) * 5) calc(var(--name-depth) * 2.5) 0 var(--color-concrete-shade);
   }
 
   .slab-button {
@@ -353,16 +362,7 @@
 
 @media (width >= 60rem) {
   .hero-name {
-    color: #ecece6;
     font-size: min(17.5vw, 50svh);
-    line-height: 0.715;
-    translate: 0 0.045em;
-    text-shadow:
-      2px 1px 0 var(--color-concrete-shade),
-      4px 2px 0 var(--color-concrete-shade),
-      6px 3px 0 var(--color-concrete-shade),
-      8px 4px 0 var(--color-concrete-shade),
-      10px 5px 0 var(--color-concrete-shade);
   }
 }
 
