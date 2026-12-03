@@ -2,12 +2,12 @@ import type en from './en'
 
 const ru: typeof en = {
   nuxtSiteConfig: {
-    name: 'Геннадий',
+    name: 'Геннадий Третьяков',
     description:
       'Портфолио fullstack-разработчика: Vue, Nuxt, TypeScript, NestJS, PostgreSQL. Основатель браузерной MMORPG Castle Keepers. Проекты, опыт и контакты.',
   },
   seo: {
-    title: 'Геннадий, fullstack-разработчик: Vue, TypeScript, NestJS',
+    title: 'Геннадий Третьяков, fullstack-разработчик',
     description:
       'Портфолио fullstack-разработчика: Vue, Nuxt, TypeScript, NestJS, PostgreSQL. Основатель браузерной MMORPG Castle Keepers. Проекты, опыт и контакты.',
   },
@@ -41,12 +41,12 @@ const ru: typeof en = {
         toblerone: {
           name: 'Таблерон',
           facts: '1963, Риста Шекерински',
-          alt: 'Геннадий на фоне башни «Таблерон» с треугольными лоджиями',
+          alt: 'Геннадий Третьяков на фоне башни «Таблерон» с треугольными лоджиями',
         },
         rudo: {
           name: 'Рудо, Восточные ворота',
           facts: '1976, Вера Чиркович и Милутин Еротиевич',
-          alt: 'Геннадий у подножия одной из трёх башен «Рудо»',
+          alt: 'Геннадий Третьяков у подножия одной из трёх башен «Рудо»',
         },
         genex: { name: 'Генекс, Западные ворота', facts: '1979, Михайло Митрович', alt: 'Башни «Генекс», вид снизу' },
         sixCorporals: {
@@ -206,6 +206,7 @@ const ru: typeof en = {
     },
     contacts: {
       title: 'Контакты',
+      fullName: 'Геннадий Третьяков',
       telegram: 'Телеграм',
       github: 'GitHub',
       email: 'Почта',

@@ -17,12 +17,15 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
-  site: { name: 'Gennadiy' },
+  site: { name: 'Gennadiy Tretyakov' },
 
   devServer: { port: 5180 },
 
   // Pages have no server data, so payload files would be empty extra requests
   experimental: { payloadExtraction: false },
+
+  // GitHub Pages redirects /ru to /ru/ for ru/index.html, but serves ru.html as is
+  nitro: { prerender: { autoSubfolderIndex: false } },
 
   compatibilityDate: '2026-12-01',
 

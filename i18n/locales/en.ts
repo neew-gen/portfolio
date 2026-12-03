@@ -1,11 +1,11 @@
 export default {
   nuxtSiteConfig: {
-    name: 'Gennadiy',
+    name: 'Gennadiy Tretyakov',
     description:
       'Portfolio of a fullstack developer: Vue, Nuxt, TypeScript, NestJS, PostgreSQL. Founder of the browser MMORPG Castle Keepers. Projects and experience.',
   },
   seo: {
-    title: 'Gennadiy, fullstack developer: Vue, TypeScript, NestJS',
+    title: 'Gennadiy Tretyakov, fullstack developer',
     description:
       'Portfolio of a fullstack developer: Vue, Nuxt, TypeScript, NestJS, PostgreSQL. Founder of the browser MMORPG Castle Keepers. Projects and experience.',
   },
@@ -39,12 +39,12 @@ export default {
         toblerone: {
           name: 'Toblerone',
           facts: '1963, Rista Šekerinski',
-          alt: 'Gennadiy in front of the Toblerone tower with its triangular loggias',
+          alt: 'Gennadiy Tretyakov in front of the Toblerone tower with its triangular loggias',
         },
         rudo: {
           name: 'Rudo, Eastern City Gate',
           facts: '1976, Vera Ćirković and Milutin Jerotijević',
-          alt: 'Gennadiy at the foot of one of the three Rudo towers',
+          alt: 'Gennadiy Tretyakov at the foot of one of the three Rudo towers',
         },
         genex: {
           name: 'Genex, Western City Gate',
@@ -207,6 +207,7 @@ export default {
     },
     contacts: {
       title: 'Contacts',
+      fullName: 'Gennadiy Tretyakov',
       telegram: 'Telegram',
       github: 'GitHub',
       email: 'Email',

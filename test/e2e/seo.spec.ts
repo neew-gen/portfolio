@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test'
 
 test.use({ javaScriptEnabled: false })
 
-for (const { path, lang, name } of [
-  { path: '/', lang: 'en-US', name: 'Gennadiy' },
-  { path: '/ru', lang: 'ru-RU', name: 'Геннадий' },
+for (const { path, lang, name, fullName } of [
+  { path: '/', lang: 'en-US', name: 'Gennadiy', fullName: 'Gennadiy Tretyakov' },
+  { path: '/ru', lang: 'ru-RU', name: 'Геннадий', fullName: 'Геннадий Третьяков' },
 ]) {
   test(`gives crawlers the full ${lang} page without JavaScript`, async ({ page, request }) => {
     await page.goto(path)
@@ -15,7 +15,8 @@ for (const { path, lang, name } of [
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
     await expect(page.getByRole('heading', { level: 2 })).toHaveCount(5)
-    expect(await page.title()).toContain(name)
+    await expect(page.getByRole('contentinfo')).toContainText(fullName)
+    expect(await page.title()).toContain(fullName)
     expect((await attribute('meta[name="description"]', 'content')).length).toBeGreaterThan(70)
 
     expect(pathOf(await attribute('link[rel="canonical"]', 'href'))).toBe(path)
@@ -27,7 +28,10 @@ for (const { path, lang, name } of [
     expect(image.headers()['content-type']).toBe('image/png')
 
     const schema = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '')
-    expect(schema['@graph']).toContainEqual(expect.objectContaining({ '@type': 'Person', name }))
+    expect(schema['@graph']).toContainEqual(
+      expect.objectContaining({ '@type': 'Person', name: fullName, alternateName: 'Gennadii Tretiakov' }),
+    )
+    expect(schema['@graph']).toContainEqual(expect.objectContaining({ '@type': 'WebSite', name: fullName }))
   })
 }
 

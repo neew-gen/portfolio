@@ -1,21 +1,43 @@
 # portfolio
 
-Сайт-портфолио на Nuxt 4, TypeScript и Tailwind 4. Русский и английский, стиль белградского брутализма.
+Personal portfolio site built with Nuxt 4, TypeScript and Tailwind 4. Available in English and Russian, styled after
+Belgrade brutalism.
+
+Live site: https://gennadiy-tretyakov.com
+
+## Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Сайт откроется на http://localhost:5180. Полная проверка: `npm run check`.
+The site opens at http://localhost:5180.
 
-Для публикации нужен адрес сайта, из него строятся ссылки для поисковиков:
+## Checks
 
 ```bash
-NUXT_SITE_URL=https://example.com npm run generate
+npx playwright install
+NUXT_SITE_URL=https://gennadiy-tretyakov.com npm run check
 ```
 
-Готовый сайт появится в `.output/public`, его можно выложить на любой статический хостинг.
+The first command downloads the test browsers and is only needed once. The second runs the linter, type check, unit
+tests, static build and browser tests.
 
-- [Конституция](.specify/memory/constitution.md) и [DESIGN](.specify/memory/DESIGN.md)
-- [Стиль кода](CODE-STYLE.md)
+## Build
+
+```bash
+NUXT_SITE_URL=https://gennadiy-tretyakov.com npm run generate
+```
+
+The static site is written to `.output/public`. `NUXT_SITE_URL` is used for canonical links, the sitemap and social
+images.
+
+Every push to `main` runs the full check and publishes the site to GitHub Pages, see
+[deploy.yml](.github/workflows/deploy.yml).
+
+## Docs (in Russian)
+
+- [Constitution](.specify/memory/constitution.md)
+- [Design](.specify/memory/DESIGN.md)
+- [Code style](CODE-STYLE.md)

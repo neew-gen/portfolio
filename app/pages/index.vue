@@ -12,7 +12,8 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogT
 useSchemaOrg([
   defineWebPage({ '@type': 'ProfilePage' }),
   definePerson({
-    name: () => t('home.hero.name'),
+    name: () => t('home.contacts.fullName'),
+    alternateName: 'Gennadii Tretiakov',
     jobTitle: () => t('home.hero.role'),
     description: () => t('home.hero.lead'),
     knowsAbout: SKILLS.map(({ name }) => name),
