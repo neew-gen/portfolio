@@ -13,9 +13,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  playwright-version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: read
+        run: echo "version=$(jq -er '.packages["node_modules/@playwright/test"].version' package-lock.json)" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: playwright-version
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Browsers and their system packages are already inside
+    container: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -23,10 +36,11 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run check
         env:
           NUXT_SITE_URL: https://gennadiy-tretyakov.com
+          # Firefox refuses to start as root with the home folder GitHub sets in containers
+          HOME: /root
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .output/public
