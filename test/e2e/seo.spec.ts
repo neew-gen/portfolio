@@ -28,8 +28,13 @@ for (const { path, lang, name, fullName } of [
     expect(image.headers()['content-type']).toBe('image/png')
 
     const schema = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '')
+    const person = schema['@graph'].find((node: { '@type': string }) => node['@type'] === 'Person')
+    expect(person).toMatchObject({ name: fullName, alternateName: 'Gennadii Tretiakov' })
     expect(schema['@graph']).toContainEqual(
-      expect.objectContaining({ '@type': 'Person', name: fullName, alternateName: 'Gennadii Tretiakov' }),
+      expect.objectContaining({
+        '@type': expect.arrayContaining(['ProfilePage']),
+        mainEntity: { '@id': person['@id'] },
+      }),
     )
     expect(schema['@graph']).toContainEqual(expect.objectContaining({ '@type': 'WebSite', name: fullName }))
   })

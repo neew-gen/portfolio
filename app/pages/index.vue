@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { defaultLocale, locale, locales, t } = useI18n()
+const { url: siteUrl } = useSiteConfig()
 
 const title = computed(() => t('seo.title'))
 const description = computed(() => t('seo.description'))
@@ -15,7 +16,8 @@ if (import.meta.server && locale.value === defaultLocale) {
 }
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'profile' })
 useSchemaOrg([
-  defineWebPage({ '@type': 'ProfilePage' }),
+  // The page node resolves before the person, so a short '#identity' would not find it
+  defineWebPage({ '@type': 'ProfilePage', mainEntity: { '@id': `${siteUrl}/#identity` } }),
   definePerson({
     name: () => t('home.contacts.fullName'),
     alternateName: 'Gennadii Tretiakov',

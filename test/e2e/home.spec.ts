@@ -41,23 +41,25 @@ test.describe('visitor with a Russian browser', () => {
     }
   })
 
-  test('has no horizontal scroll', async ({ page }) => {
-    for (const width of [320, 390, 768, 1024, 1440]) {
+  // One load per test: in WebKit, opening the same page again before it hydrates can hang the navigation
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    test(`has no horizontal scroll at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 })
       await page.goto('/ru')
       await page.evaluate(() => document.fonts.ready)
-      const contentWidth = await page.evaluate(() => document.documentElement.scrollWidth)
-      expect(contentWidth, `viewport ${width}`).toBeLessThanOrEqual(width)
-    }
-  })
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    })
+  }
 
-  test('sees the name, the role, the lead and the way to projects without scrolling', async ({ page }) => {
-    for (const viewport of [
-      { width: 1440, height: 900 },
-      { width: 1280, height: 800 },
-      { width: 1024, height: 768 },
-      { width: 390, height: 844 },
-    ]) {
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 1280, height: 800 },
+    { width: 1024, height: 768 },
+    { width: 390, height: 844 },
+  ]) {
+    test(`sees the name, the role, the lead and the way to projects without scrolling at ${viewport.width}px`, async ({
+      page,
+    }) => {
       await page.setViewportSize(viewport)
       await page.goto('/ru')
       await page.evaluate(() => document.fonts.ready)
@@ -65,11 +67,10 @@ test.describe('visitor with a Russian browser', () => {
       await expect(page.getByText('Fullstack-разработчик', { exact: true })).toBeInViewport({ ratio: 0.99 })
       const lead = page.getByText('Люблю Vue.js')
       await expect(lead).toBeInViewport({ ratio: 0.99 })
-      const leadWidth = await lead.evaluate((element) => element.getBoundingClientRect().width)
-      expect(leadWidth, `lead width at ${viewport.width}`).toBeGreaterThan(300)
+      expect(await lead.evaluate((element) => element.getBoundingClientRect().width)).toBeGreaterThan(300)
       await expect(page.getByRole('link', { name: 'Смотреть проекты' })).toBeInViewport({ ratio: 0.99 })
-    }
-  })
+    })
+  }
 
   test('keeps the name on one line when a scrollbar takes part of the window', async ({ page }) => {
     await page.goto('/ru')
