@@ -98,6 +98,23 @@ export default {
         },
       },
     },
+    update: {
+      title: 'Update',
+      date: 'December 2026',
+      lead: 'I moved Castle Keepers to agentic development: Claude Code agents write the code, and I lead them like a team of developers.',
+      points: [
+        'I set a task like a client, and the agent turns it into a spec, a plan and tasks',
+        'I design screens with Claude: we build variants, I pick the best one, and the agent brings it into code by the game’s design canon',
+        'The agent writes code by the project’s 39 rules and 22 skills and records the lessons of every big task into them',
+        'Every change runs through 1,100+ unit tests and 460+ Playwright end-to-end tests',
+        'Then automated checks: dead code, complexity, duplication and mutation testing',
+        'The branch goes through a multi-pass review: correctness, security, races and regressions',
+        'Agents hunt for races and duplicated money and items with a module-by-module audit run by several subagents in parallel',
+        'I click through everything the agents have built by hand as a player and a tester and send back fixes in rounds',
+        'Changes in the critical zones I have marked myself are never committed without me; the agent commits the rest itself',
+        'I run three tasks in parallel, each in its own session and environment',
+      ],
+    },
     skills: {
       title: 'Skills',
       lead: 'Pick a group and its windows light up.',
@@ -136,14 +153,15 @@ export default {
       groups: { all: 'All', frontend: 'Frontend', backend: 'Backend', tools: 'Tools' },
     },
     experience: {
+      now: 'now',
       title: 'Experience',
       items: {
         castleKeepers: {
-          period: '2022 – now',
           company: 'Castle Keepers',
           role: 'Founder / Fullstack Developer',
           points: [
             'Build and evolve a browser MMORPG in a TypeScript monorepo with types shared across frontend and backend',
+            'Moved development to an agentic workflow in Claude Code: agents write, test and review the code, I click through every result by hand and approve the critical zones myself',
             'Implemented core game systems: missions, combat, army, buildings, inventory, PvP raids, group missions, guilds and trading',
             'Design game mechanics from scratch, refine ideas into specs, ship features end-to-end, gather player feedback and iterate',
             'Collected player statistics and used real usage data to design and launch new mechanics',
@@ -158,7 +176,6 @@ export default {
           ],
         },
         vesna: {
-          period: '2025 – 2026',
           company: 'Vesna',
           role: 'Lead Programmer',
           points: [
@@ -170,7 +187,6 @@ export default {
           ],
         },
         mmso: {
-          period: '2023 – 2025',
           company: 'MMSO',
           role: 'Senior Frontend / Fullstack Developer',
           points: [
@@ -182,7 +198,6 @@ export default {
           ],
         },
         eclipse: {
-          period: '2021 – 2023',
           company: 'Eclipse Digital Studio',
           role: 'Frontend Developer / Senior Frontend Developer',
           points: [
@@ -195,7 +210,6 @@ export default {
           ],
         },
         upwork: {
-          period: '2020 – 2021',
           company: 'Upwork',
           role: 'Frontend Developer',
           points: [

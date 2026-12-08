@@ -36,6 +36,7 @@ defineOgImage('Portfolio.takumi', { name: t('home.hero.name'), role: t('home.her
       <HomeHero />
       <HomeBelgrade />
       <HomeProjects />
+      <HomeUpdate />
       <HomeSkills />
       <HomeExperience />
     </main>

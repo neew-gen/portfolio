@@ -14,7 +14,7 @@ for (const { path, lang, name, fullName } of [
 
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
-    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(5)
+    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(6)
     await expect(page.getByRole('contentinfo')).toContainText(fullName)
     expect(await page.title()).toContain(fullName)
     expect((await attribute('meta[name="description"]', 'content')).length).toBeGreaterThan(70)

@@ -84,24 +84,39 @@ export const SKILLS: TSkill[] = [
 export const EXPERIENCE: TExperience[] = [
   {
     id: 'castleKeepers',
+    start: '2022-01',
     stack:
-      'TypeScript, Vue 3, Vite, Pinia, Tailwind, PWA, VueUse, TipTap, NestJS, TypeORM, PostgreSQL, Redis, Bull, Socket.io, Jest, Vitest, Playwright, Docker, Nginx, GitHub Actions, S3',
+      'TypeScript, Vue 3, Vite, Pinia, Tailwind, PWA, VueUse, TipTap, NestJS, TypeORM, PostgreSQL, Redis, Bull, Socket.io, Jest, Vitest, Playwright, Docker, Nginx, GitHub Actions, S3, Claude Code',
   },
   {
     id: 'vesna',
+    start: '2025-06',
+    end: '2026-11',
     stack: 'TypeScript, Vue, Vue Router, Vuex, Pinia, SCSS, Tailwind, Axios, GitLab, Docker, Storybook, FSD',
   },
   {
     id: 'mmso',
+    start: '2023-09',
+    end: '2025-04',
     stack:
       'TypeScript, Vue, Vue Router, Vuex, Pinia, SCSS, Tailwind, Axios, Vuelidate, TinyMCE, Webpack, Storybook, NestJS, PostgreSQL, Prisma, RabbitMQ, Docker, GitLab',
   },
-  { id: 'eclipse', stack: 'JavaScript, Vue, Nuxt, Vue Router, Vuex, SCSS, Axios, Webpack, Keycloak, GitLab' },
-  { id: 'upwork', stack: 'JavaScript, Vue, Vue Router, Vuex, SCSS, Bootstrap, Chart.js, Firebase, Axios, GitHub' },
+  {
+    id: 'eclipse',
+    start: '2021-04',
+    end: '2023-08',
+    stack: 'JavaScript, Vue, Nuxt, Vue Router, Vuex, SCSS, Axios, Webpack, Keycloak, GitLab',
+  },
+  {
+    id: 'upwork',
+    start: '2020-04',
+    end: '2021-04',
+    stack: 'JavaScript, Vue, Vue Router, Vuex, SCSS, Bootstrap, Chart.js, Firebase, Axios, GitHub',
+  },
 ]
 
 export const CONTACTS: TContact[] = [
   { id: 'telegram', text: '@gena1337', url: 'https://t.me/gena1337' },
   { id: 'github', text: 'neew-gen', url: 'https://github.com/neew-gen' },
-  { id: 'email', text: 'tretyakovgennadi@yandex.ru', url: 'mailto:tretyakovgennadi@yandex.ru' },
+  { id: 'email', text: 'gennadi.tretyakov@gmail.com', url: 'mailto:gennadi.tretyakov@gmail.com' },
 ]
