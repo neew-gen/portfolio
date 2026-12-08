@@ -150,7 +150,7 @@ test.describe('visitor with an English browser', () => {
       ['Telegram bot', 'https://t.me/CastleKeepersBot'],
       ['@gena1337', 'https://t.me/gena1337'],
       ['neew-gen', 'https://github.com/neew-gen'],
-      ['tretyakovgennadi@yandex.ru', 'mailto:tretyakovgennadi@yandex.ru'],
+      ['gennadi.tretyakov@gmail.com', 'mailto:gennadi.tretyakov@gmail.com'],
     ] as const) {
       await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', url)
     }

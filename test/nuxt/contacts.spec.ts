@@ -10,7 +10,7 @@ describe('HomeContacts', () => {
     expect(links).toEqual([
       ['https://t.me/gena1337', '_blank'],
       ['https://github.com/neew-gen', '_blank'],
-      ['mailto:tretyakovgennadi@yandex.ru', undefined],
+      ['mailto:gennadi.tretyakov@gmail.com', undefined],
     ])
   })
 })

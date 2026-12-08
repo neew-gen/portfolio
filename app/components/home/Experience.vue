@@ -6,12 +6,12 @@ const { rt, t, tm } = useI18n()
   <UiSection id="experience" :title="t('home.experience.title')" class="concrete">
     <ol>
       <li
-        v-for="{ id, stack } in EXPERIENCE"
+        v-for="{ id, start, end, stack } in EXPERIENCE"
         :key="id"
         class="floor grid gap-x-10 gap-y-3 py-8 lg:grid-cols-12 lg:py-12"
       >
         <p class="font-display text-4xl leading-none font-black lg:col-span-4 lg:text-6xl">
-          {{ t(`home.experience.items.${id}.period`) }}
+          {{ start.slice(0, 4) }} – {{ end?.slice(0, 4) ?? t('home.experience.now') }}
         </p>
         <div class="lg:col-span-3">
           <h3 class="text-2xl leading-tight font-extrabold">{{ t(`home.experience.items.${id}.company`) }}</h3>

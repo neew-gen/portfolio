@@ -47,6 +47,8 @@ export type TSkill = {
 
 export type TExperience = {
   id: 'castleKeepers' | 'vesna' | 'mmso' | 'eclipse' | 'upwork'
+  start: string
+  end?: string
   stack: string
 }
 
