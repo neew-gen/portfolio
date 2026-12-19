@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { TSkillGroup } from '~/types/portfolio'
 
-const FILTERS = ['all', ...SKILL_GROUPS] as const
+const FILTERS = [...SKILL_GROUPS, 'all'] as const
 
 const { t } = useI18n()
 
-const activeFilter = ref<TSkillGroup | 'all'>('frontend')
+const activeFilter = ref<TSkillGroup | 'all'>('ai')
 
 const windows = computed(() =>
   SKILLS.map((skill) => ({ ...skill, isLit: activeFilter.value === 'all' || activeFilter.value === skill.group })),

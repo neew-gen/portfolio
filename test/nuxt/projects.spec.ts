@@ -7,20 +7,28 @@ describe('HomeProjects', () => {
     const wrapper = await mountSuspended(HomeProjects, { route: '/' })
     const cards = wrapper.findAll('article')
 
-    expect(cards.map((card) => card.get('h3').text())).toEqual(['Castle Keepers', 'vue-use-api-call', 'This site'])
+    expect(cards.map((card) => card.get('h3').text())).toEqual([
+      'Castle Keepers',
+      'vue-use-api-call',
+      'This site',
+      'Julia Kupina',
+    ])
     expect(cards.map((card) => card.findAll('a').map((link) => link.attributes('href')))).toEqual(
       PROJECTS.map(({ links }) => links.map(({ url }) => url)),
     )
   })
 
   it.each([
-    { route: '/', alt: 'Castle Keepers: main screen', file: 'castle-keepers-en' },
-    { route: '/ru', alt: 'Castle Keepers: главный экран', file: 'castle-keepers-ru' },
-  ])('shows the game screen in the language of $route', async ({ route, alt, file }) => {
+    { route: '/', alts: ['Castle Keepers: main screen', 'Julia Kupina: main screen'], lang: 'en' },
+    { route: '/ru', alts: ['Castle Keepers: главный экран', 'Julia Kupina: главный экран'], lang: 'ru' },
+  ])('shows the site screens in the language of $route', async ({ route, alts, lang }) => {
     const wrapper = await mountSuspended(HomeProjects, { route })
     const images = wrapper.findAll('img')
 
-    expect(images.map((image) => image.attributes('alt'))).toEqual([alt])
-    expect(images[0]!.attributes('src')).toContain(file)
+    expect(images.map((image) => image.attributes('alt'))).toEqual(alts)
+    expect(images.map((image) => image.attributes('src'))).toEqual([
+      expect.stringContaining(`castle-keepers-${lang}`),
+      expect.stringContaining(`julia-kupina-${lang}`),
+    ])
   })
 })

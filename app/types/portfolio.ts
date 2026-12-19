@@ -1,18 +1,18 @@
 type TFacade = 'bands' | 'fins'
 
 type TProjectLink = {
-  id: 'game' | 'channel' | 'bot' | 'source'
+  id: 'game' | 'channel' | 'bot' | 'site' | 'source'
   url: string
 }
 
 export type TProject = {
-  id: 'castleKeepers' | 'vueUseApiCall' | 'portfolio'
+  id: 'castleKeepers' | 'vueUseApiCall' | 'portfolio' | 'juliaKupina'
   facade?: TFacade
   screenshot?: string
   links: TProjectLink[]
 }
 
-export type TSkillGroup = 'frontend' | 'backend' | 'tools'
+export type TSkillGroup = 'ai' | 'frontend' | 'backend' | 'tools'
 
 export type TSkill = {
   name: string
@@ -34,6 +34,12 @@ export type TSkill = {
     | 'scss'
     | 'sentry'
     | 'claudeCode'
+    | 'specKit'
+    | 'mcp'
+    | 'harness'
+    | 'qualityGate'
+    | 'agentReview'
+    | 'subagents'
     | 'typeorm'
     | 'vitest'
     | 'redis'

@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test'
 
 test.use({ javaScriptEnabled: false })
 
-for (const { path, lang, name, fullName } of [
-  { path: '/', lang: 'en-US', name: 'Gennadiy', fullName: 'Gennadiy Tretyakov' },
-  { path: '/ru', lang: 'ru-RU', name: 'Геннадий', fullName: 'Геннадий Третьяков' },
+for (const { path, lang, name, fullName, firstStep } of [
+  { path: '/', lang: 'en-US', name: 'Gennadiy', fullName: 'Gennadiy Tretyakov', firstStep: 'Requirements' },
+  { path: '/ru', lang: 'ru-RU', name: 'Геннадий', fullName: 'Геннадий Третьяков', firstStep: 'Требования' },
 ]) {
   test(`gives crawlers the full ${lang} page without JavaScript`, async ({ page, request }) => {
     await page.goto(path)
@@ -17,6 +17,8 @@ for (const { path, lang, name, fullName } of [
     await expect(page.getByRole('heading', { level: 2 })).toHaveCount(6)
     await expect(page.getByRole('contentinfo')).toContainText(fullName)
     expect(await page.title()).toContain(fullName)
+    expect(await page.title()).toContain('AI-first product builder')
+    await expect(page.getByRole('figure').getByText(firstStep, { exact: true }).filter({ visible: true })).toBeVisible()
     expect((await attribute('meta[name="description"]', 'content')).length).toBeGreaterThan(70)
 
     expect(pathOf(await attribute('link[rel="canonical"]', 'href'))).toBe(path)
@@ -29,7 +31,11 @@ for (const { path, lang, name, fullName } of [
 
     const schema = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '')
     const person = schema['@graph'].find((node: { '@type': string }) => node['@type'] === 'Person')
-    expect(person).toMatchObject({ name: fullName, alternateName: 'Gennadii Tretiakov' })
+    expect(person).toMatchObject({
+      name: fullName,
+      alternateName: 'Gennadii Tretiakov',
+      jobTitle: 'AI-first product builder',
+    })
     expect(schema['@graph']).toContainEqual(
       expect.objectContaining({
         '@type': expect.arrayContaining(['ProfilePage']),

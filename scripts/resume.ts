@@ -15,7 +15,7 @@ import { strFromU8, unzipSync } from 'fflate'
 
 import en from '../i18n/locales/en.ts'
 import ru from '../i18n/locales/ru.ts'
-import { CONTACTS, EXPERIENCE, PROJECTS, SKILL_GROUPS, SKILLS } from '../app/utils/portfolio.ts'
+import { AI_FIRST, CONTACTS, EXPERIENCE, PROJECTS, SKILL_GROUPS, SKILLS } from '../app/utils/portfolio.ts'
 
 type TResume = {
   file: string
@@ -48,8 +48,8 @@ const RESUMES: TResume[] = [
     messages: en,
     location: 'Belgrade, Serbia',
     summary: [
-      'Fullstack developer with 6+ years of commercial experience, focused on Vue.js, TypeScript and NestJS. I ship features end-to-end, from UI and API contracts to production infrastructure, and I care about quality.',
-      'I build Castle Keepers with Claude Code and manage the agents as full-fledged developers on my team: every change goes through 1,100+ unit tests, 460+ Playwright end-to-end tests, quality checks and code review, I click through every result by hand, and changes in the critical zones I have marked myself are never committed without my approval.',
+      'AI-first product builder: I build whole products, from backend to UI, with Claude Code agents. I set the tasks, build the system of rules and checks around the agents, and own the result. Behind it are 6+ years of commercial fullstack development with Vue.js, TypeScript and NestJS.',
+      'Founder of Castle Keepers, a browser MMORPG built with spec-driven development. The agents write and review all the code, every change passes 2,200+ unit and 950+ end-to-end tests in five browsers, and I personally review only the critical parts: combat, money and economy.',
     ],
     education: 'Yoshkar-Ola College of Architecture and Construction, vocational diploma in Geodesy, 2015',
     languages: 'Russian (native), English (B1)',
@@ -71,8 +71,8 @@ const RESUMES: TResume[] = [
     messages: ru,
     location: 'Белград, Сербия',
     summary: [
-      'Fullstack-разработчик с коммерческим опытом 6+ лет, специализация: Vue.js, TypeScript и NestJS. Делаю фичи целиком, от интерфейса и API-контрактов до продакшен-инфраструктуры, и забочусь о качестве.',
-      'Castle Keepers разрабатываю с Claude Code и управляю агентами как полноценными разработчиками в команде: каждая правка проходит 1100+ юнит-тестов, 460+ e2e-тестов на Playwright, проверки качества и ревью, каждый результат я прокликиваю руками, а изменения в критических зонах, которые я отметил сам, без меня не коммитятся.',
+      'AI-first product builder: собираю продукты целиком, от бэкенда до интерфейса, с агентами Claude Code. Я ставлю задачи, строю вокруг агентов систему правил и проверок и отвечаю за результат. За этим стоят 6+ лет коммерческой fullstack-разработки на Vue.js, TypeScript и NestJS.',
+      'Основатель Castle Keepers, браузерной MMORPG, которую делаю по spec-driven development. Агенты пишут и ревьюят весь код, каждая правка проходит 2200+ юнит-тестов и 950+ e2e-тестов в пяти браузерах, а сам я смотрю только критичное: бой, деньги и экономику.',
     ],
     education:
       'Йошкар-Олинский архитектурно-строительный колледж, среднее профессиональное образование, геодезия, 2015',
@@ -156,6 +156,24 @@ function jobs(resume: TResume): Paragraph[] {
       labeled(resume.stack, stack),
     ]
   })
+}
+
+function aiFirst(resume: TResume): Paragraph[] {
+  const { approach } = resume.messages.home
+  return [
+    new Paragraph({
+      style: 'entry',
+      tabStops: [{ type: TabStopType.RIGHT, position: CONTENT_WIDTH }],
+      children: [
+        new TextRun({ text: approach.role, bold: true }),
+        new TextRun(`\t${AI_FIRST.start} – ${resume.present}`),
+      ],
+    }),
+    new Paragraph(approach.workflow),
+    new Paragraph({ style: 'entry', children: [new TextRun({ text: approach.trustTitle, bold: true })] }),
+    ...approach.trust.map(bullet),
+    labeled(resume.stack, AI_FIRST.stack),
+  ]
 }
 
 function projectList(resume: TResume): Paragraph[] {
@@ -283,6 +301,8 @@ function createDocument(resume: TResume): Document {
           ...resume.summary.map((text) => new Paragraph({ text, style: 'summary' })),
           heading(resume.headings.skills),
           ...skillList(resume),
+          heading(resume.messages.home.approach.name),
+          ...aiFirst(resume),
           heading(resume.headings.experience),
           ...jobs(resume),
           heading(resume.headings.projects),

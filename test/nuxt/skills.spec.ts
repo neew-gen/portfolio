@@ -12,8 +12,9 @@ describe('HomeSkills', () => {
         .find((button) => button.text() === name)!
         .trigger('click')
 
-    expect(litNames()).toContain('Vue 3')
-    expect(litNames()).not.toContain('NestJS')
+    expect(litNames()).toEqual(SKILLS.filter(({ group }) => group === 'ai').map(({ name }) => name))
+    expect(litNames()).toContain('Claude Code')
+    expect(SKILLS.slice(0, litNames().length).map(({ name }) => name)).toEqual(litNames())
 
     await choose('Backend')
     expect(litNames()).toEqual(SKILLS.filter(({ group }) => group === 'backend').map(({ name }) => name))

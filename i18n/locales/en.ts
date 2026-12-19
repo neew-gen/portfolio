@@ -2,17 +2,18 @@ export default {
   nuxtSiteConfig: {
     name: 'Gennadiy Tretyakov',
     description:
-      'Portfolio of a fullstack developer: Vue, Nuxt, TypeScript, NestJS, PostgreSQL. Founder of the browser MMORPG Castle Keepers. Projects and experience.',
+      'AI-first product builder: I build whole products with Claude Code agents and spec-driven development. Vue, NestJS, TypeScript. Founder of Castle Keepers.',
   },
   seo: {
-    title: 'Gennadiy Tretyakov, fullstack developer',
+    title: 'Gennadiy Tretyakov, AI-first product builder',
     description:
-      'Portfolio of a fullstack developer: Vue, Nuxt, TypeScript, NestJS, PostgreSQL. Founder of the browser MMORPG Castle Keepers. Projects and experience.',
+      'AI-first product builder: I build whole products with Claude Code agents and spec-driven development. Vue, NestJS, TypeScript. Founder of Castle Keepers.',
   },
   nav: {
     label: 'Page sections',
-    projects: 'Projects',
+    approach: 'AI-first',
     skills: 'Skills',
+    projects: 'Projects',
     experience: 'Experience',
     contacts: 'Contacts',
   },
@@ -21,8 +22,8 @@ export default {
   home: {
     hero: {
       name: 'Gennadiy',
-      role: 'Fullstack developer',
-      lead: 'I love Vue.js, TypeScript and NestJS.\nMy main skill is quality. I can’t just push code to production. First I check it, double-check it, proofread it and click through everything.\nI want people to open a project and think: cool site, cool company, cool developer.',
+      role: 'AI-first product builder',
+      lead: 'I build whole products, from backend to UI, with Claude Code agents. I set the tasks, build the system of rules and checks, and own the result.\nMy main skill is quality. I can’t just push code to production. First I check it, double-check it and click through everything.\nI want people to open a project and think: cool site, cool company, cool developer.',
       projects: 'See projects',
       contacts: 'Write to me',
       towerAlt: 'Toblerone tower in Belgrade: a concrete block with triangular loggias',
@@ -77,7 +78,13 @@ export default {
     projects: {
       title: 'Projects',
       screenshotAlt: '{title}: main screen',
-      links: { game: 'Open the game', channel: 'Telegram channel', bot: 'Telegram bot', source: 'GitHub' },
+      links: {
+        game: 'Open the game',
+        channel: 'Telegram channel',
+        bot: 'Telegram bot',
+        site: 'Open the site',
+        source: 'GitHub',
+      },
       items: {
         castleKeepers: {
           title: 'Castle Keepers',
@@ -96,23 +103,53 @@ export default {
           description: 'Built with Nuxt and Claude Code. All the rules used in development are in the repository.',
           stack: 'Nuxt, TypeScript, Tailwind',
         },
+        juliaKupina: {
+          title: 'Julia Kupina',
+          description:
+            'A graphic designer portfolio, also built with Claude Code. Two themes, three languages and a desk of works you can drag, zoom and flip.',
+          stack: 'Nuxt, TypeScript, Tailwind',
+        },
       },
     },
-    update: {
-      title: 'Update',
-      date: 'December 2026',
-      lead: 'I moved Castle Keepers to agentic development: Claude Code agents write the code, and I lead them like a team of developers.',
-      points: [
-        'I set a task like a client, and the agent turns it into a spec, a plan and tasks',
-        'I design screens with Claude: we build variants, I pick the best one, and the agent brings it into code by the game’s design canon',
-        'The agent writes code by the project’s 39 rules and 22 skills and records the lessons of every big task into them',
-        'Every change runs through 1,100+ unit tests and 460+ Playwright end-to-end tests',
-        'Then automated checks: dead code, complexity, duplication and mutation testing',
-        'The branch goes through a multi-pass review: correctness, security, races and regressions',
-        'Agents hunt for races and duplicated money and items with a module-by-module audit run by several subagents in parallel',
-        'I click through everything the agents have built by hand as a player and a tester and send back fixes in rounds',
-        'Changes in the critical zones I have marked myself are never committed without me; the agent commits the rest itself',
-        'I run three tasks in parallel, each in its own session and environment',
+    approach: {
+      title: 'AI-first',
+      name: 'AI-first development',
+      role: 'Castle Keepers and portfolio websites',
+      stagesTitle: 'How I got to agentic development',
+      stages: [
+        'Autocomplete in the editor: suggestions filled in whole chunks of pages. It was clear the tool worked and it was time to go further.',
+        'Whole template pages by an agent from an example: “make it like page X”, then manual fixes – back then, lots of them.',
+        'My own agent harness: rules and skills following best practices. Every remark I make becomes a rule.',
+        'Switched to Claude Code. Quality jumped, and my line-by-line review became the bottleneck.',
+        'Automated checks replaced line-by-line review. Agents write and review all the code, I look only at the critical parts.',
+      ],
+      workflowTitle: 'How I work now',
+      workflow:
+        'The process is spec-driven development (SDD) with GitHub Spec Kit. The agent asks me about the requirements and writes a spec with success, error and edge-case scenarios, then a plan and tasks. Claude Code agents write the code, while I run two or three tasks in parallel, each in its own session. Every task passes quality gates and an agent code review. The agents follow a harness of 450+ rules across 45 files and a set of skills, and a code index over MCP saves them tokens.',
+      diagram: {
+        label: 'Workflow diagram',
+        actors: { agent: 'agent', owner: 'me', training: 'training' },
+        steps: {
+          requirements: { word: 'Requirements', note: 'The agent asks me questions about the task.' },
+          spec: { word: 'Spec', note: 'Success, error and edge-case scenarios, then a plan and tasks.' },
+          code: { word: 'Code', note: 'Written by Claude Code agents.' },
+          checks: { word: 'Checks', note: 'Browser check, agent review and tests.' },
+          autoCommit: { word: 'Auto-commit', note: 'Non-critical changes are committed by the agent itself.' },
+          review: { word: 'Review', note: 'I review only the critical parts: combat, money, economy.' },
+          manualTest: { word: 'Testing', note: 'I click through the happy path and edge cases by hand.' },
+          fix: { word: 'Fix', note: 'Every remark goes back to the agent and through the checks again.' },
+          harness: { word: 'Harness', note: 'Rules and skills the agents follow at every step.' },
+          rule: { word: 'Rule', note: 'A typical mistake becomes a new rule for the agents.' },
+        },
+      },
+      trustTitle: 'Why I trust the agents’ code',
+      trust: [
+        '2,200+ unit tests and 950+ Playwright e2e tests in five browsers: Chrome, Firefox, Safari and iPhone and Android screens, which also covers responsive layout.',
+        'A quality gate after every task: dead code removal, complexity, duplication, mutation testing of changed code.',
+        'Multi-pass agent review of the branch: correctness, security, race conditions, regressions.',
+        'Agents regularly hunt for race conditions that could credit money or items twice, so the game economy holds. A race found gets closed with an e2e test of two simultaneous requests.',
+        'I work out screen designs with Claude: we gather options, I pick the best one. Then I go through every screen by eye and send it back – wherever it doesn’t look as intended or the UX has rough edges.',
+        'Changes in critical zones – combat, money, economy – are not committed without me. The agent commits everything else itself.',
       ],
     },
     skills: {
@@ -138,6 +175,12 @@ export default {
         scss: 'Maybe one day plain CSS will work just as well.',
         sentry: 'We’ll set it up, but of course we won’t look at the errors.',
         claudeCode: 'How mighty it is, how strong its paws are.',
+        specKit: 'Mightily vibe-coded a whole feature.',
+        mcp: 'Saving tokens.',
+        harness: 'With every butthurt of mine, the AI gets smarter.',
+        qualityGate: '1,000 tests done, 200,000 more on the way.',
+        agentReview: 'This one we trust, of course.',
+        subagents: 'Swarm EVERYTHING',
         typeorm: 'Next time I’ll pick a different ORM.',
         vitest: 'I never wrote these tests by hand, only generated them.',
         redis: 'I use it for sessions, queues and delayed jobs.',
@@ -150,7 +193,7 @@ export default {
       },
       closeNote: 'Close',
       groupsLabel: 'Skill groups',
-      groups: { all: 'All', frontend: 'Frontend', backend: 'Backend', tools: 'Tools' },
+      groups: { ai: 'AI-first', all: 'All', frontend: 'Frontend', backend: 'Backend', tools: 'Tools' },
     },
     experience: {
       now: 'now',
