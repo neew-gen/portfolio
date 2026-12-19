@@ -21,16 +21,16 @@ const hasAirConditioner = computed(() => index % 5 === 0 || index % 7 === 4)
 </script>
 
 <template>
-  <div class="house-window">
+  <div class="house-window @container">
     <button
       type="button"
       :popovertarget="noteId"
       :data-lit="isLit"
-      class="house-glass font-display cursor-pointer text-xl leading-none font-extrabold hover:brightness-110 md:text-2xl lg:text-3xl"
+      class="house-glass font-display cursor-pointer text-[clamp(1rem,18cqi,1.875rem)] leading-none font-extrabold hover:brightness-110"
       :class="[isLit ? 'bg-lamp text-ink' : 'bg-glass text-glass-text', { 'pb-[20%]': hasCat || hasPlant }]"
       :style="{ '--blind-height': blindHeight }"
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true" class="size-5 fill-current md:size-6 lg:size-8">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="size-[clamp(1rem,18cqi,2rem)] fill-current">
         <path :d="icon" />
       </svg>
       {{ name }}

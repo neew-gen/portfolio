@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const SECTIONS = ['projects', 'skills', 'experience', 'contacts'] as const
+const SECTIONS = ['approach', 'skills', 'projects', 'experience', 'contacts'] as const
 
 const { t } = useI18n()
 </script>
@@ -13,7 +13,7 @@ const { t } = useI18n()
         v-for="section in SECTIONS"
         :key="section"
         :href="`#${section}`"
-        class="px-1 py-2.5 font-bold hover:bg-white/20 md:px-3 md:text-lg"
+        class="px-1 py-2.5 font-bold whitespace-nowrap hover:bg-white/20 max-[24rem]:px-0.5 max-[24rem]:text-sm md:px-3 md:text-lg"
       >
         {{ t(`nav.${section}`) }}
       </a>

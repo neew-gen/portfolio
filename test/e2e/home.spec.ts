@@ -31,8 +31,9 @@ test.describe('visitor with a Russian browser', () => {
     await page.setViewportSize({ width: 320, height: 640 })
     await page.goto('/ru')
     for (const [link, heading] of [
-      ['Проекты', 'Проекты'],
+      ['AI-first', 'AI-first'],
       ['Навыки', 'Навыки'],
+      ['Проекты', 'Проекты'],
       ['Опыт', 'Опыт'],
       ['Контакты', 'Давайте строить'],
     ]) {
@@ -64,8 +65,8 @@ test.describe('visitor with a Russian browser', () => {
       await page.goto('/ru')
       await page.evaluate(() => document.fonts.ready)
       await expect(page.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 0.99 })
-      await expect(page.getByText('Fullstack-разработчик', { exact: true })).toBeInViewport({ ratio: 0.99 })
-      const lead = page.getByText('Люблю Vue.js')
+      await expect(page.getByText('AI-first product builder', { exact: true })).toBeInViewport({ ratio: 0.99 })
+      const lead = page.getByText('Собираю продукты целиком')
       await expect(lead).toBeInViewport({ ratio: 0.99 })
       expect(await lead.evaluate((element) => element.getBoundingClientRect().width)).toBeGreaterThan(300)
       await expect(page.getByRole('link', { name: 'Смотреть проекты' })).toBeInViewport({ ratio: 0.99 })
@@ -148,6 +149,7 @@ test.describe('visitor with an English browser', () => {
       ['Open the game', 'https://castlekeepersgame.com'],
       ['Telegram channel', 'https://t.me/castle_keepers'],
       ['Telegram bot', 'https://t.me/CastleKeepersBot'],
+      ['Open the site', 'https://julia-kupina.com'],
       ['@gena1337', 'https://t.me/gena1337'],
       ['neew-gen', 'https://github.com/neew-gen'],
       ['gennadi.tretyakov@gmail.com', 'mailto:gennadi.tretyakov@gmail.com'],
@@ -161,16 +163,19 @@ test.describe('visitor with an English browser', () => {
     for (const [project, url] of [
       ['vue-use-api-call', 'https://github.com/neew-gen/vue-use-api-call'],
       ['This site', 'https://github.com/neew-gen/portfolio'],
+      ['Julia Kupina', 'https://github.com/rinvlk/portfolio'],
     ] as const) {
       const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: project }) })
       await expect(card.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', url)
     }
   })
 
-  test('sees the game screen in the language of the page', async ({ page }) => {
+  test('sees the project screens in the language of the page', async ({ page }) => {
     for (const [path, name, file] of [
       ['/', 'Castle Keepers: main screen', 'castle-keepers-en'],
       ['/ru', 'Castle Keepers: главный экран', 'castle-keepers-ru'],
+      ['/', 'Julia Kupina: main screen', 'julia-kupina-en'],
+      ['/ru', 'Julia Kupina: главный экран', 'julia-kupina-ru'],
     ] as const) {
       await page.goto(path)
       const screenshot = page.getByRole('img', { name })
@@ -220,9 +225,9 @@ test.describe('visitor with an English browser', () => {
   test('chooses a skill group with the keyboard', async ({ page, browserName }) => {
     const nextControl = browserName === 'webkit' ? 'Alt+Tab' : 'Tab'
     await page.goto('/')
-    const all = page.getByRole('button', { name: 'All', exact: true })
+    const ai = page.getByRole('button', { name: 'AI-first', exact: true })
     const backend = page.getByRole('button', { name: 'Backend' })
-    await all.focus()
+    await ai.focus()
     await page.keyboard.press(nextControl)
     await page.keyboard.press(nextControl)
     await expect(backend).toBeFocused()
@@ -243,6 +248,61 @@ test.describe('visitor with an English browser', () => {
     expect(await animatedCount()).toBeGreaterThan(0)
     await page.emulateMedia({ reducedMotion: 'reduce' })
     expect(await animatedCount()).toBe(0)
+  })
+
+  test('fits every skill name inside its window', async ({ page }) => {
+    await page.goto('/')
+    const windows = page.locator('#skills').getByRole('listitem').getByRole('button')
+    await expect(windows).toHaveCount(30)
+    const clipped = await windows.evaluateAll((buttons) =>
+      buttons.flatMap((glass) => {
+        const name = [...glass.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim())
+        const range = document.createRange()
+        range.selectNodeContents(name!)
+        const text = range.getBoundingClientRect()
+        const frame = glass.getBoundingClientRect()
+        return text.bottom > frame.bottom - 4 || text.left < frame.left || text.right > frame.right
+          ? [name!.textContent!.trim()]
+          : []
+      }),
+    )
+    expect(clipped).toEqual([])
+  })
+
+  test('writes each workflow note inside its step on wide screens', async ({ page, isMobile }) => {
+    await page.goto('/')
+    const diagram = page.getByRole('figure', { name: 'Workflow diagram' })
+    await expect(
+      diagram.getByText('I review only the critical parts: combat, money, economy.').filter({ visible: true }),
+    ).toHaveCount(isMobile ? 0 : 1)
+    const overflowing = await diagram
+      .locator('*')
+      .evaluateAll((elements) =>
+        elements
+          .filter(
+            (element) =>
+              !element.closest('[popover]') &&
+              getComputedStyle(element).display === 'flex' &&
+              element.checkVisibility() &&
+              element.scrollHeight > element.clientHeight,
+          )
+          .map((element) => element.textContent),
+      )
+    expect(overflowing).toEqual([])
+  })
+
+  test('explains a workflow step in a note on click only on phones', async ({ page, isMobile }) => {
+    await page.goto('/')
+    const review = page.getByRole('figure', { name: 'Workflow diagram' }).getByRole('button', { name: /Review/ })
+    if (!isMobile) {
+      await expect(review).toBeHidden()
+      return
+    }
+    const note = page.locator('[popover]').getByText('I review only the critical parts: combat, money, economy.')
+    await review.click()
+    await expect(note).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(note).toBeHidden()
   })
 
   test('returns home from a missing page', async ({ page }) => {

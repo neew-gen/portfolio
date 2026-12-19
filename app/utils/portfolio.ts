@@ -2,6 +2,7 @@ import {
   siClaudecode,
   siDocker,
   siGithubactions,
+  siModelcontextprotocol,
   siNestjs,
   siNginx,
   siNuxt,
@@ -25,10 +26,17 @@ import {
 
 import type { TContact, TExperience, TProject, TSkill, TSkillGroup } from '~/types/portfolio'
 
-// FSD and Playwright have no icon in simple-icons
+// FSD, Playwright and the agent practices have no icon in simple-icons
 const LAYERS_ICON =
   'M12 1 1 7l11 6 11-6zM3.5 10.4 1 11.8l11 6 11-6-2.5-1.4-8.5 4.7zM3.5 15.2 1 16.6l11 6 11-6-2.5-1.4-8.5 4.7z'
 const MASK_ICON = 'M3 4q9 4 18 0v8q0 8-9 10-9-2-9-10zM10.2 11q-2-3-4.2 0zM18 11q-2.2-3-4.2 0zM7 14q5 6 10 0z'
+const SPEC_ICON = 'M4 1h11l5 5v17H4zM7 12h10v-2H7zM7 16h10v-2H7zM7 20h7v-2H7z'
+const RULES_ICON = 'M2 4h3v3H2zM8 4h14v3H8zM2 10.5h3v3H2zM8 10.5h14v3H8zM2 17h3v3H2zM8 17h14v3H8z'
+const GATE_ICON = 'M3 3h4v19H3zM17 3h4v19h-4zM7 7h10v3H7z'
+const REVIEW_ICON =
+  'M10 2a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM10 5a5 5 0 1 1 0 10a5 5 0 1 1 0-10zM15.5 17.6l2.1-2.1 5.4 5.4-2.1 2.1z'
+const SUBAGENTS_ICON =
+  'M12 2a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM5 16a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM19 16a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM11 7h2v5l6 4-1 1.6-6-3.8-6 3.8-1-1.6 6-4z'
 
 export const PROJECTS: TProject[] = [
   {
@@ -50,11 +58,26 @@ export const PROJECTS: TProject[] = [
     facade: 'bands',
     links: [{ id: 'source', url: 'https://github.com/neew-gen/portfolio' }],
   },
+  {
+    id: 'juliaKupina',
+    screenshot: 'julia-kupina',
+    links: [
+      { id: 'site', url: 'https://julia-kupina.com' },
+      { id: 'source', url: 'https://github.com/rinvlk/portfolio' },
+    ],
+  },
 ]
 
-export const SKILL_GROUPS: TSkillGroup[] = ['frontend', 'backend', 'tools']
+export const SKILL_GROUPS: TSkillGroup[] = ['ai', 'frontend', 'backend', 'tools']
 
 export const SKILLS: TSkill[] = [
+  { name: 'Claude Code', group: 'ai', icon: siClaudecode.path, note: 'claudeCode' },
+  { name: 'Spec Kit', group: 'ai', icon: SPEC_ICON, note: 'specKit' },
+  { name: 'MCP', group: 'ai', icon: siModelcontextprotocol.path, note: 'mcp' },
+  { name: 'Harness', group: 'ai', icon: RULES_ICON, note: 'harness' },
+  { name: 'Quality gate', group: 'ai', icon: GATE_ICON, note: 'qualityGate' },
+  { name: 'Agent review', group: 'ai', icon: REVIEW_ICON, note: 'agentReview' },
+  { name: 'Subagents', group: 'ai', icon: SUBAGENTS_ICON, note: 'subagents' },
   { name: 'Vue 3', group: 'frontend', icon: siVuedotjs.path, note: 'vue' },
   { name: 'TypeScript', group: 'frontend', icon: siTypescript.path, note: 'typescript' },
   { name: 'NestJS', group: 'backend', icon: siNestjs.path, note: 'nest' },
@@ -78,8 +101,12 @@ export const SKILLS: TSkill[] = [
   { name: 'Playwright', group: 'tools', icon: MASK_ICON, note: 'playwright' },
   { name: 'SCSS', group: 'frontend', icon: siSass.path, note: 'scss' },
   { name: 'Sentry', group: 'tools', icon: siSentry.path, note: 'sentry' },
-  { name: 'Claude Code', group: 'tools', icon: siClaudecode.path, note: 'claudeCode' },
 ]
+
+export const AI_FIRST = {
+  start: '2025',
+  stack: 'Claude Code, GitHub Spec Kit, MCP, NestJS + TypeScript, Vue 3 + Vite, Playwright, Docker, CI/CD',
+}
 
 export const EXPERIENCE: TExperience[] = [
   {

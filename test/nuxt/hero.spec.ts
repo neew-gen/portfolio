@@ -4,8 +4,8 @@ import HomeHero from '~/components/home/Hero.vue'
 
 describe('HomeHero', () => {
   it.each([
-    { route: '/', name: 'Gennadiy', role: 'Fullstack developer', tower: 'Toblerone tower' },
-    { route: '/ru', name: 'Геннадий', role: 'Fullstack-разработчик', tower: 'Башня «Таблерон»' },
+    { route: '/', name: 'Gennadiy', role: 'AI-first product builder', tower: 'Toblerone tower' },
+    { route: '/ru', name: 'Геннадий', role: 'AI-first product builder', tower: 'Башня «Таблерон»' },
   ])('introduces the owner and leads to projects and contacts on $route', async ({ route, name, role, tower }) => {
     const wrapper = await mountSuspended(HomeHero, { route })
 
