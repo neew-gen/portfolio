@@ -14,7 +14,7 @@ for (const { path, lang, name, fullName, firstStep } of [
 
     await expect(page.locator('html')).toHaveAttribute('lang', lang)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
-    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(6)
+    await expect(page.getByRole('heading', { level: 2 })).toHaveCount(7)
     await expect(page.getByRole('contentinfo')).toContainText(fullName)
     expect(await page.title()).toContain(fullName)
     expect(await page.title()).toContain('AI-first product builder')

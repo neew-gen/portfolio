@@ -108,6 +108,17 @@ export const AI_FIRST = {
   stack: 'Claude Code, GitHub Spec Kit, MCP, NestJS + TypeScript, Vue 3 + Vite, Playwright, Docker, CI/CD',
 }
 
+export const AGENT_RULES_URL = 'https://github.com/neew-gen/agent-soul'
+
+export const AGENT_SKILLS = [
+  { id: 'sdd', name: 'sdd' },
+  { id: 'rootCause', name: 'root-cause' },
+  { id: 'qualityGate', name: 'quality-gate' },
+  { id: 'branchReview', name: 'branch-review' },
+  { id: 'securityCheck', name: 'security-check' },
+  { id: 'performanceCheck', name: 'performance-check' },
+] as const
+
 export const EXPERIENCE: TExperience[] = [
   {
     id: 'castleKeepers',

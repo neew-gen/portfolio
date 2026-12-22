@@ -9,6 +9,7 @@ app/
 │   ├── layout/          # шапка, переключатель языка
 │   ├── home/            # разделы главной
 │   └── OgImage/         # картинка для ссылок
+├── composables/         # поведение страницы, автоимпорт
 ├── utils/               # данные и чистые функции, автоимпорт
 ├── types/
 └── assets/css/
@@ -18,4 +19,3 @@ test/nuxt, test/e2e/     # Vitest и Playwright
 
 - Компоненты — PascalCase, остальные файлы — kebab-case.
 - Prettier: без `;`, одинарные кавычки, ширина 120. Линтер: `@nuxt/eslint`.
-- Подробные правила — в `.claude/rules/`: `nuxt`, `seo`, `vue-component-shape`, `files`, `localization`, `css`, `test`.

@@ -24,9 +24,9 @@ const colors = computed(() => (step === 'harness' ? 'bg-concrete-mid text-ink' :
       type="button"
       :popovertarget="noteId"
       :class="colors"
-      class="group hover:bg-lamp hover:text-ink focus-visible:bg-lamp focus-visible:text-ink flex size-full cursor-pointer flex-col justify-between p-1.5 text-left leading-none min-[24rem]:p-2 lg:hidden"
+      class="hover:bg-lamp hover:text-ink focus-visible:bg-lamp focus-visible:text-ink flex size-full cursor-pointer flex-col justify-between p-1.5 text-left leading-none min-[24rem]:p-2 lg:hidden"
     >
-      <span class="self-end text-[0.625rem]/none font-bold uppercase opacity-70 group-hover:opacity-100">
+      <span class="self-end text-[0.6875rem]/none font-bold uppercase">
         {{ t(`home.approach.diagram.actors.${actor}`) }}
       </span>
       <span class="min-w-0 text-[0.8125rem]/none font-extrabold hyphens-auto min-[24rem]:text-sm/none">
@@ -35,9 +35,9 @@ const colors = computed(() => (step === 'harness' ? 'bg-concrete-mid text-ink' :
     </button>
     <div
       :class="colors"
-      class="group hover:bg-lamp hover:text-ink hidden size-full flex-col justify-between px-3 py-2.5 leading-none lg:flex"
+      class="hover:bg-lamp hover:text-ink hidden size-full flex-col justify-between px-3 py-2.5 leading-none lg:flex"
     >
-      <span class="self-end text-xs/none font-bold uppercase opacity-70 group-hover:opacity-100">
+      <span class="self-end text-xs/none font-bold uppercase">
         {{ t(`home.approach.diagram.actors.${actor}`) }}
       </span>
       <span>

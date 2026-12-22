@@ -100,7 +100,7 @@ export default {
         },
         portfolio: {
           title: 'This site',
-          description: 'Built with Nuxt and Claude Code. All the rules used in development are in the repository.',
+          description: 'Built with Nuxt, Claude Code and my personal set of agent skills.',
           stack: 'Nuxt, TypeScript, Tailwind',
         },
         juliaKupina: {
@@ -151,6 +151,29 @@ export default {
         'I work out screen designs with Claude: we gather options, I pick the best one. Then I go through every screen by eye and send it back – wherever it doesn’t look as intended or the UX has rough edges.',
         'Changes in critical zones – combat, money, economy – are not committed without me. The agent commits everything else itself.',
       ],
+    },
+    agentRules: {
+      title: 'I bring quality with me',
+      lead: 'Your rules come first. My set of rules and skills for agents adapts to them and reflects me as a developer: check everything, get every detail right and deliver the best quality I can. With it, the agent works equally well in any project.',
+      source: 'See the set on GitHub',
+      stepsTitle: 'How I join your project',
+      steps: [
+        'I ask the team if they are fine with AI and with adding an adapter file.',
+        'The agent studies the project without changing anything: docs, configs, CI, the latest commits and PRs.',
+        'It compares your rules with mine. Where you have no rule, I write like the code around.',
+        'It adds one file, the adapter: the project commands, the skills it needs and how the project differs from my habits. Joining changes neither the code nor the configs.',
+        'When your rules change, the agent notices and updates the adapter before the next task.',
+      ],
+      shared: 'If the team likes the rules, I’ll move them into the project, and everyone’s agent can use them.',
+      skillsTitle: 'What’s in the set',
+      skills: {
+        sdd: 'Spec, plan and tasks before code',
+        rootCause: 'The cause of a bug before the fix',
+        qualityGate: 'A self-check before saying “done”',
+        branchReview: 'A branch review in several passes',
+        securityCheck: 'Keys in git, dangerous packages, GitHub Actions permissions',
+        performanceCheck: 'Speed measured before and after a fix',
+      },
     },
     skills: {
       title: 'Skills',
