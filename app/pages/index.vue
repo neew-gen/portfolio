@@ -27,6 +27,7 @@ useSchemaOrg([
     sameAs: CONTACTS.flatMap(({ url }) => (url.startsWith('https://') ? [url] : [])),
   }),
 ])
+useSectionHash()
 defineOgImage('Portfolio.takumi', { name: t('home.hero.name'), role: t('home.hero.role') }, { alt: title })
 </script>
 
@@ -36,6 +37,7 @@ defineOgImage('Portfolio.takumi', { name: t('home.hero.name'), role: t('home.her
       <HomeHero />
       <HomeBelgrade />
       <HomeApproach />
+      <HomeAgentRules />
       <HomeSkills />
       <HomeProjects />
       <HomeExperience />

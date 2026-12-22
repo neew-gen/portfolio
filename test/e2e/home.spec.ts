@@ -150,6 +150,7 @@ test.describe('visitor with an English browser', () => {
       ['Telegram channel', 'https://t.me/castle_keepers'],
       ['Telegram bot', 'https://t.me/CastleKeepersBot'],
       ['Open the site', 'https://julia-kupina.com'],
+      ['See the set on GitHub', 'https://github.com/neew-gen/agent-soul'],
       ['@gena1337', 'https://t.me/gena1337'],
       ['neew-gen', 'https://github.com/neew-gen'],
       ['gennadi.tretyakov@gmail.com', 'mailto:gennadi.tretyakov@gmail.com'],
@@ -212,14 +213,16 @@ test.describe('visitor with an English browser', () => {
     await page.goto('/')
     const strip = page.getByRole('list', { name: 'I live in Belgrade' })
     const position = () => strip.evaluate((element) => element.scrollLeft)
+    const halfOfStrip = await strip.evaluate((element) => element.clientWidth / 2)
 
     await expect(async () => {
       await page.getByRole('button', { name: 'Forward' }).click()
-      await expect.poll(position, { timeout: 1000 }).toBeGreaterThan(0)
+      await expect.poll(position, { timeout: 1000 }).toBeGreaterThan(halfOfStrip)
     }).toPass()
-    await page.getByRole('button', { name: 'Back', exact: true }).click()
-    await page.getByRole('button', { name: 'Back', exact: true }).click()
-    await expect.poll(position).toBe(0)
+    await expect(async () => {
+      await page.getByRole('button', { name: 'Back', exact: true }).click()
+      await expect.poll(position, { timeout: 1000 }).toBe(0)
+    }).toPass()
   })
 
   test('chooses a skill group with the keyboard', async ({ page, browserName }) => {
@@ -303,6 +306,51 @@ test.describe('visitor with an English browser', () => {
     await expect(note).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(note).toBeHidden()
+  })
+
+  test('keeps every word of the section titles whole on the narrowest phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    for (const path of ['/', '/ru']) {
+      await page.goto(path)
+      await page.evaluate(() => document.fonts.ready)
+      const broken = await page.getByRole('heading', { level: 2 }).evaluateAll((titles) =>
+        titles.flatMap((title) => {
+          const node = title.firstChild!
+          return [...node.textContent!.matchAll(/\S+/g)].flatMap(({ 0: word, index }) => {
+            const range = document.createRange()
+            range.setStart(node, index)
+            range.setEnd(node, index + word.length)
+            return new Set([...range.getClientRects()].map(({ top }) => top)).size > 1 ? [word] : []
+          })
+        }),
+      )
+      expect(broken, path).toEqual([])
+    }
+  })
+
+  test('sees the current section in the address while scrolling and nothing on the first screen', async ({ page }) => {
+    const errors = collectErrors(page)
+    const scrollTo = (selector: string) =>
+      page.locator(selector).evaluate((element) => element.scrollIntoView({ behavior: 'instant' }))
+    await page.goto('/?utm_source=telegram', { waitUntil: 'networkidle' })
+    const historyLength = await page.evaluate(() => history.length)
+
+    await scrollTo('#skills')
+    await expect(page).toHaveURL('/?utm_source=telegram#skills')
+    await scrollTo('#approach')
+    await expect(page).toHaveURL('/?utm_source=telegram#approach')
+    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+    await expect(page).toHaveURL('/?utm_source=telegram#contacts')
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await expect(page).toHaveURL('/?utm_source=telegram')
+    expect(await page.evaluate(() => history.length)).toBe(historyLength)
+
+    await page.getByRole('navigation', { name: 'Page sections' }).getByRole('link', { name: 'Projects' }).click()
+    await expect(page.getByRole('heading', { level: 2, name: 'Projects' })).toBeInViewport()
+    await expect(page).toHaveURL('/?utm_source=telegram#projects')
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await expect(page).toHaveURL('/?utm_source=telegram')
+    expect(errors).toEqual([])
   })
 
   test('returns home from a missing page', async ({ page }) => {
