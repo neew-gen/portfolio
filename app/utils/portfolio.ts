@@ -125,6 +125,7 @@ export const EXPERIENCE: TExperience[] = [
   {
     id: 'castleKeepers',
     start: '2022-01',
+    end: '2025-09',
     stack:
       'TypeScript, Vue 3, Vite, Pinia, Tailwind, PWA, VueUse, TipTap, NestJS, TypeORM, PostgreSQL, Redis, Bull, Socket.io, Jest, Vitest, Docker, Nginx, S3',
   },

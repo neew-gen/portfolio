@@ -4,14 +4,14 @@ import HomeExperience from '~/components/home/Experience.vue'
 
 describe('HomeExperience', () => {
   it.each([
-    { route: '/', current: '2022 – now', point: 'Covered game logic with unit tests' },
-    { route: '/ru', current: '2022 – сейчас', point: 'Покрывал игровую логику юнит-тестами' },
-  ])('lists jobs with their period, duties and stack on $route', async ({ route, current, point }) => {
+    { route: '/', period: '2022 – 2025', point: 'Covered game logic with unit tests' },
+    { route: '/ru', period: '2022 – 2025', point: 'Покрывал игровую логику юнит-тестами' },
+  ])('lists jobs with their period, duties and stack on $route', async ({ route, period, point }) => {
     const wrapper = await mountSuspended(HomeExperience, { route })
     const jobs = wrapper.findAll('ol > li')
 
     expect(jobs).toHaveLength(EXPERIENCE.length)
-    expect(jobs[0]!.text()).toContain(current)
+    expect(jobs[0]!.text()).toContain(period)
     expect(jobs[0]!.text()).toContain(point)
     expect(jobs[0]!.text()).not.toContain('Claude Code')
     jobs.forEach((job, index) => {
