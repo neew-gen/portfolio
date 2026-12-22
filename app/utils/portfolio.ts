@@ -38,6 +38,8 @@ const REVIEW_ICON =
 const SUBAGENTS_ICON =
   'M12 2a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM5 16a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM19 16a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM11 7h2v5l6 4-1 1.6-6-3.8-6 3.8-1-1.6 6-4z'
 
+export const DESIGNER = { name: 'Julia Kupina', url: 'https://julia-kupina.com' }
+
 export const PROJECTS: TProject[] = [
   {
     id: 'castleKeepers',
@@ -62,7 +64,7 @@ export const PROJECTS: TProject[] = [
     id: 'juliaKupina',
     screenshot: 'julia-kupina',
     links: [
-      { id: 'site', url: 'https://julia-kupina.com' },
+      { id: 'site', url: DESIGNER.url },
       { id: 'source', url: 'https://github.com/rinvlk/portfolio' },
     ],
   },
@@ -124,7 +126,7 @@ export const EXPERIENCE: TExperience[] = [
     id: 'castleKeepers',
     start: '2022-01',
     stack:
-      'TypeScript, Vue 3, Vite, Pinia, Tailwind, PWA, VueUse, TipTap, NestJS, TypeORM, PostgreSQL, Redis, Bull, Socket.io, Jest, Vitest, Playwright, Docker, Nginx, GitHub Actions, S3, Claude Code',
+      'TypeScript, Vue 3, Vite, Pinia, Tailwind, PWA, VueUse, TipTap, NestJS, TypeORM, PostgreSQL, Redis, Bull, Socket.io, Jest, Vitest, Docker, Nginx, S3',
   },
   {
     id: 'vesna',
