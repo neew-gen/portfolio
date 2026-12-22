@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const WORK_LISTS = ['upcoming', 'shipped'] as const
+
 const { rt, t, tm } = useI18n()
 </script>
 
@@ -17,6 +19,25 @@ const { rt, t, tm } = useI18n()
         <ol class="mt-3 list-decimal space-y-2 pl-6 marker:font-bold">
           <li v-for="(stage, index) in tm('home.approach.stages')" :key="index">{{ rt(stage) }}</li>
         </ol>
+      </div>
+
+      <div v-for="list in WORK_LISTS" :key="list" class="max-w-[60ch] text-lg leading-snug lg:col-span-6">
+        <h4 class="font-bold">{{ t(`home.approach.${list}Title`) }}</h4>
+        <ul class="mt-3 list-[square] space-y-2 pl-5">
+          <i18n-t
+            v-for="(_, index) in tm(`home.approach.${list}`)"
+            :key="index"
+            :keypath="`home.approach.${list}[${index}]`"
+            tag="li"
+            scope="global"
+          >
+            <template #designer>
+              <a :href="DESIGNER.url" target="_blank" rel="noopener" class="underline hover:no-underline">{{
+                DESIGNER.name
+              }}</a>
+            </template>
+          </i18n-t>
+        </ul>
       </div>
 
       <div class="max-w-[60ch] text-lg leading-snug lg:col-span-12 xl:col-span-4">

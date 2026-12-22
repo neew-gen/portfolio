@@ -15,7 +15,15 @@ import { strFromU8, unzipSync } from 'fflate'
 
 import en from '../i18n/locales/en.ts'
 import ru from '../i18n/locales/ru.ts'
-import { AGENT_RULES_URL, CONTACTS, EXPERIENCE, PROJECTS, SKILL_GROUPS, SKILLS } from '../app/utils/portfolio.ts'
+import {
+  AGENT_RULES_URL,
+  CONTACTS,
+  DESIGNER,
+  EXPERIENCE,
+  PROJECTS,
+  SKILL_GROUPS,
+  SKILLS,
+} from '../app/utils/portfolio.ts'
 
 type TJob = {
   title: string
@@ -36,8 +44,6 @@ type TResume = {
       workflow: string
       trustTitle: string
       trust: string[]
-      shippedTitle: string
-      shipped: string[]
       community: string
     }
     developer: { role: string; points: string[] }
@@ -96,14 +102,6 @@ const RESUMES: TResume[] = [
           'I work out screen designs with Claude: we gather options, I pick the best one, then I go through every screen by eye and send it back for rework',
           'Changes in critical zones - combat, money, economy - are not committed without me. The agent commits everything else itself',
         ],
-        shippedTitle: 'Shipped with agents',
-        shipped: [
-          'Integrated Robokassa payments',
-          'Launched a Telegram bot, Telegram Mini App and VK Web App',
-          'Set up CI/CD to a VPS and monitoring with Grafana, Loki and Promtail',
-          'Migrated the application and PostgreSQL from a Russian host to an overseas VPS',
-          'Delivered full localization and an in-product system of hints and onboarding with stat formulas',
-        ],
         community: 'I also run the game channel and coordinate the designer.',
       },
       developer: {
@@ -156,14 +154,6 @@ const RESUMES: TResume[] = [
           'Дизайн экранов прорабатываю с Claude: собираем варианты, я выбираю лучший, потом прохожу каждый экран глазами и возвращаю на доработку',
           'Изменения в критических зонах - бой, деньги, экономика - без меня не коммитятся. Остальное агент коммитит сам',
         ],
-        shippedTitle: 'Что сделал с агентами',
-        shipped: [
-          'Подключил оплату через Robokassa',
-          'Запустил Telegram-бота, Telegram Mini App и VK Web App',
-          'Настроил CI/CD с деплоем на VPS и мониторинг на Grafana, Loki и Promtail',
-          'Перенёс приложение и PostgreSQL с российского сервера на зарубежный VPS',
-          'Внедрил полную локализацию и систему подсказок и обучения с формулами расчёта характеристик',
-        ],
         community: 'Также веду канал по игре и координирую дизайнера.',
       },
       developer: {
@@ -215,6 +205,15 @@ function bullet(text: string): Paragraph {
   return new Paragraph({ text, numbering: { reference: 'bullets', level: 0 } })
 }
 
+function siteBullet(text: string): Paragraph {
+  const [before = '', after] = text.replace(/\.$/, '').split('{designer}')
+  if (after === undefined) return bullet(before)
+  return new Paragraph({
+    numbering: { reference: 'bullets', level: 0 },
+    children: [new TextRun(before), link(DESIGNER.url, DESIGNER.name), new TextRun(after)],
+  })
+}
+
 function link(url: string, text = url.replace(/^(https:\/\/|mailto:)/, '')): ExternalHyperlink {
   return new ExternalHyperlink({ link: url, children: [new TextRun({ text, style: 'Hyperlink' })] })
 }
@@ -251,16 +250,19 @@ function subheading(text: string): Paragraph {
 
 function castleKeepersJobs({ castleKeepers: { builder, developer }, messages }: TResume): TJob[] {
   const { company } = messages.home.experience.items.castleKeepers
+  const { upcomingTitle, upcoming, shippedTitle, shipped } = messages.home.approach
   return [
     {
       ...BUILDER,
       title: `${builder.role}, ${company}`,
       content: [
         new Paragraph(builder.workflow),
+        subheading(upcomingTitle),
+        ...upcoming.map(siteBullet),
+        subheading(shippedTitle),
+        ...shipped.map(siteBullet),
         subheading(builder.trustTitle),
         ...builder.trust.map(bullet),
-        subheading(builder.shippedTitle),
-        ...builder.shipped.map(bullet),
         new Paragraph(builder.community),
       ],
     },
