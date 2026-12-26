@@ -4,6 +4,7 @@ import {
   siGithubactions,
   siModelcontextprotocol,
   siNestjs,
+  siNextdotjs,
   siNginx,
   siNuxt,
   siPinia,
@@ -11,11 +12,13 @@ import {
   siPrisma,
   siPwa,
   siRabbitmq,
+  siReact,
   siRedis,
   siSass,
   siSentry,
   siSocketdotio,
   siStorybook,
+  siSupabase,
   siTailwindcss,
   siTypeorm,
   siTypescript,
@@ -26,10 +29,12 @@ import {
 
 import type { TContact, TExperience, TProject, TSkill, TSkillGroup } from '~/types/portfolio'
 
-// FSD, Playwright and the agent practices have no icon in simple-icons
+// FSD, Playwright, Phaser and the agent practices have no icon in simple-icons
 const LAYERS_ICON =
   'M12 1 1 7l11 6 11-6zM3.5 10.4 1 11.8l11 6 11-6-2.5-1.4-8.5 4.7zM3.5 15.2 1 16.6l11 6 11-6-2.5-1.4-8.5 4.7z'
 const MASK_ICON = 'M3 4q9 4 18 0v8q0 8-9 10-9-2-9-10zM10.2 11q-2-3-4.2 0zM18 11q-2.2-3-4.2 0zM7 14q5 6 10 0z'
+const GAMEPAD_ICON =
+  'M7 5h10a6 6 0 0 1 6 6v5a3.5 3.5 0 0 1-6.5 1.8L15 15H9l-1.5 2.8A3.5 3.5 0 0 1 1 16v-5a6 6 0 0 1 6-6zM6 8v2H4v2h2v2h2v-2h2v-2H8V8zM15 10v2h2v-2zM18 8v2h2V8z'
 const SPEC_ICON = 'M4 1h11l5 5v17H4zM7 12h10v-2H7zM7 16h10v-2H7zM7 20h7v-2H7z'
 const RULES_ICON = 'M2 4h3v3H2zM8 4h14v3H8zM2 10.5h3v3H2zM8 10.5h14v3H8zM2 17h3v3H2zM8 17h14v3H8z'
 const GATE_ICON = 'M3 3h4v19H3zM17 3h4v19h-4zM7 7h10v3H7z'
@@ -48,6 +53,14 @@ export const PROJECTS: TProject[] = [
       { id: 'game', url: 'https://castlekeepersgame.com' },
       { id: 'channel', url: 'https://t.me/castle_keepers' },
       { id: 'bot', url: 'https://t.me/CastleKeepersBot' },
+    ],
+  },
+  {
+    id: 'application3000',
+    screenshot: 'application-3000',
+    links: [
+      { id: 'game', url: 'https://application-3000.gennadiy-tretyakov.com' },
+      { id: 'source', url: 'https://github.com/neew-gen/application-3000' },
     ],
   },
   {
@@ -83,18 +96,22 @@ export const SKILLS: TSkill[] = [
   { name: 'Vue 3', group: 'frontend', icon: siVuedotjs.path, note: 'vue' },
   { name: 'TypeScript', group: 'frontend', icon: siTypescript.path, note: 'typescript' },
   { name: 'NestJS', group: 'backend', icon: siNestjs.path, note: 'nest' },
+  { name: 'React', group: 'frontend', icon: siReact.path, note: 'react' },
   { name: 'Pinia', group: 'frontend', icon: siPinia.path, note: 'pinia' },
   { name: 'Vite', group: 'tools', icon: siVite.path, note: 'vite' },
   { name: 'PostgreSQL', group: 'backend', icon: siPostgresql.path, note: 'postgresql' },
   { name: 'Nuxt', group: 'frontend', icon: siNuxt.path, note: 'nuxt' },
   { name: 'Docker', group: 'tools', icon: siDocker.path, note: 'docker' },
+  { name: 'Next.js', group: 'frontend', icon: siNextdotjs.path, note: 'next' },
   { name: 'Tailwind', group: 'frontend', icon: siTailwindcss.path, note: 'tailwind' },
   { name: 'TypeORM', group: 'backend', icon: siTypeorm.path, note: 'typeorm' },
   { name: 'Vitest', group: 'tools', icon: siVitest.path, note: 'vitest' },
+  { name: 'Supabase', group: 'backend', icon: siSupabase.path, note: 'supabase' },
   { name: 'Redis', group: 'backend', icon: siRedis.path, note: 'redis' },
   { name: 'Storybook', group: 'frontend', icon: siStorybook.path, note: 'storybook' },
   { name: 'Socket.io', group: 'backend', icon: siSocketdotio.path, note: 'socketio' },
   { name: 'GitHub Actions', group: 'tools', icon: siGithubactions.path, note: 'githubActions' },
+  { name: 'Phaser', group: 'frontend', icon: GAMEPAD_ICON, note: 'phaser' },
   { name: 'PWA', group: 'frontend', icon: siPwa.path, note: 'pwa' },
   { name: 'Prisma', group: 'backend', icon: siPrisma.path, note: 'prisma' },
   { name: 'Nginx', group: 'tools', icon: siNginx.path, note: 'nginx' },

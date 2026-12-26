@@ -2,6 +2,9 @@
 import type { TSkillGroup } from '~/types/portfolio'
 
 const FILTERS = [...SKILL_GROUPS, 'all'] as const
+// Fills rows of 2, 3, 4 and 6 windows without a gap
+const PANELS_STEP = 12
+const BLANK_PANELS = (PANELS_STEP - (SKILLS.length % PANELS_STEP)) % PANELS_STEP
 
 const { t } = useI18n()
 
@@ -61,6 +64,7 @@ const windows = computed(() =>
           />
           <span class="sr-only">{{ t(`home.skills.groups.${group}`) }}</span>
         </li>
+        <li v-for="panel in BLANK_PANELS" :key="panel" aria-hidden="true" class="house-panel" />
       </ul>
       <HomeHouseStreet />
     </div>

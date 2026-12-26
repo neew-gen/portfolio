@@ -143,10 +143,9 @@ test.describe('visitor with an English browser', () => {
     expect(errors).toEqual([])
   })
 
-  test('can open the game, its Telegram channel and bot, and write to the owner', async ({ page }) => {
+  test('can open the Telegram channel and bot of the game, and write to the owner', async ({ page }) => {
     await page.goto('/')
     for (const [name, url] of [
-      ['Open the game', 'https://castlekeepersgame.com'],
       ['Telegram channel', 'https://t.me/castle_keepers'],
       ['Telegram bot', 'https://t.me/CastleKeepersBot'],
       ['Open the site', 'https://julia-kupina.com'],
@@ -159,9 +158,21 @@ test.describe('visitor with an English browser', () => {
     }
   })
 
-  test('can open the source code of the library and of this site', async ({ page }) => {
+  test('can open both games', async ({ page }) => {
     await page.goto('/')
     for (const [project, url] of [
+      ['Castle Keepers', 'https://castlekeepersgame.com'],
+      ['Application No. 3000', 'https://application-3000.gennadiy-tretyakov.com'],
+    ] as const) {
+      const card = page.getByRole('article').filter({ has: page.getByRole('heading', { name: project }) })
+      await expect(card.getByRole('link', { name: 'Open the game' })).toHaveAttribute('href', url)
+    }
+  })
+
+  test('can open the source code of the projects', async ({ page }) => {
+    await page.goto('/')
+    for (const [project, url] of [
+      ['Application No. 3000', 'https://github.com/neew-gen/application-3000'],
       ['vue-use-api-call', 'https://github.com/neew-gen/vue-use-api-call'],
       ['This site', 'https://github.com/neew-gen/portfolio'],
       ['Julia Kupina', 'https://github.com/rinvlk/portfolio'],
@@ -175,6 +186,8 @@ test.describe('visitor with an English browser', () => {
     for (const [path, name, file] of [
       ['/', 'Castle Keepers: main screen', 'castle-keepers-en'],
       ['/ru', 'Castle Keepers: главный экран', 'castle-keepers-ru'],
+      ['/', 'Application No. 3000: main screen', 'application-3000-en'],
+      ['/ru', 'Отклик № 3000: главный экран', 'application-3000-ru'],
       ['/', 'Julia Kupina: main screen', 'julia-kupina-en'],
       ['/ru', 'Julia Kupina: главный экран', 'julia-kupina-ru'],
     ] as const) {
@@ -256,7 +269,7 @@ test.describe('visitor with an English browser', () => {
   test('fits every skill name inside its window', async ({ page }) => {
     await page.goto('/')
     const windows = page.locator('#skills').getByRole('listitem').getByRole('button')
-    await expect(windows).toHaveCount(30)
+    await expect(windows).toHaveCount(34)
     const clipped = await windows.evaluateAll((buttons) =>
       buttons.flatMap((glass) => {
         const name = [...glass.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim())
@@ -270,6 +283,18 @@ test.describe('visitor with an English browser', () => {
       }),
     )
     expect(clipped).toEqual([])
+  })
+
+  test('has no gap in the wall of the house', async ({ page }) => {
+    await page.goto('/')
+    const wall = page.locator('#skills .house ul')
+    for (const width of [320, 390, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      const gap = await wall.evaluate(
+        (list) => list.getBoundingClientRect().right - list.lastElementChild!.getBoundingClientRect().right,
+      )
+      expect(Math.abs(gap), `width ${width}`).toBeLessThan(1)
+    }
   })
 
   test('writes each workflow note inside its step on wide screens', async ({ page, isMobile }) => {

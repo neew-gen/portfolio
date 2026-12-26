@@ -67,7 +67,8 @@ type TResume = {
 
 const SITE_URL = 'https://gennadiy-tretyakov.com'
 const FONT = 'Arial'
-const CONTENT_WIDTH = 11906 - 2 * 1080
+const PAGE_MARGIN = 900
+const CONTENT_WIDTH = 11906 - 2 * PAGE_MARGIN
 
 const BUILDER = {
   start: '2025-10',
@@ -415,7 +416,9 @@ function createDocument(resume: TResume): Document {
     },
     sections: [
       {
-        properties: { page: { margin: { top: 1080, bottom: 1080, left: 1080, right: 1080 } } },
+        properties: {
+          page: { margin: { top: PAGE_MARGIN, bottom: PAGE_MARGIN, left: PAGE_MARGIN, right: PAGE_MARGIN } },
+        },
         children: [
           new Paragraph({ text: contacts.fullName, style: 'name' }),
           new Paragraph({ text: hero.role, style: 'role' }),

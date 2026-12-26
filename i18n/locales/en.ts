@@ -92,6 +92,12 @@ export default {
             'Browser MMORPG with missions, PvP raids, trading and guilds. I built it from scratch. I work out the mechanics and design, develop the frontend and backend, and run the infrastructure.',
           stack: 'Vue 3, NestJS, PostgreSQL, Redis, Socket.io',
         },
+        application3000: {
+          title: 'Application No. 3000',
+          description:
+            'A browser game about job hunting. There is one offer for everyone and a crowd of applicants, each ready to work without pay. Snatch the offer and hold it longer than the others. A round takes one and a half to three minutes, and it works on a phone too.',
+          stack: 'Next.js, React, Phaser, TypeScript, Supabase',
+        },
         vueUseApiCall: {
           title: 'vue-use-api-call',
           description:
@@ -206,7 +212,7 @@ export default {
         pinia: 'A breath of fresh air after Vuex.',
         vite: 'Thank you for sparing me the huge webpack.config.',
         postgresql: 'Like many of us with a foreign language: I can read it, but I only write with a translator.',
-        nuxt: 'I have a little experience from the Nuxt 2 days. Now a small leap from 2 to 4.',
+        nuxt: 'I’ve already built two projects with it. The site preview in Telegram displays correctly.',
         docker: 'The new logo sucks.',
         tailwind: 'The best thing ever invented for styling pages.',
         playwright: 'The end-to-end tests of Castle Keepers are written in it.',
@@ -230,6 +236,10 @@ export default {
         pwa: '“Progressive” sounds sarcastic here: many browsers still don’t handle it well.',
         prisma: 'It was hard. Let’s just forget it.',
         nginx: 'I made the configs myself. Everything works in Castle Keepers, even on two domains.',
+        react: 'I’m as good at React as React is reactive.',
+        next: 'A great framework with a very good structure.',
+        supabase: 'Where’s the backend? There isn’t one.',
+        phaser: 'The phone doesn’t even overheat.',
       },
       closeNote: 'Close',
       groupsLabel: 'Skill groups',

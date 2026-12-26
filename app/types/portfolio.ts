@@ -6,7 +6,7 @@ type TProjectLink = {
 }
 
 export type TProject = {
-  id: 'castleKeepers' | 'vueUseApiCall' | 'portfolio' | 'juliaKupina'
+  id: 'castleKeepers' | 'application3000' | 'vueUseApiCall' | 'portfolio' | 'juliaKupina'
   facade?: TFacade
   screenshot?: string
   links: TProjectLink[]
@@ -49,6 +49,10 @@ export type TSkill = {
     | 'pwa'
     | 'prisma'
     | 'nginx'
+    | 'react'
+    | 'next'
+    | 'supabase'
+    | 'phaser'
 }
 
 export type TExperience = {
