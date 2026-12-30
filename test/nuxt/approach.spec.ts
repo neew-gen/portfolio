@@ -16,7 +16,7 @@ describe('HomeApproach', () => {
     expect(story.findAll('ol').at(0)!.findAll('li')).toHaveLength(5)
     expect(story.get('a[href="https://julia-kupina.com"]').text()).toBe('Julia Kupina')
     expect(story.text()).not.toContain('{designer}')
-    expect(story.text()).toContain('Vue SSR')
+    expect(story.text()).toMatch(/up to 14 days|до 14 дней/)
     expect(story.text()).toContain('Telegram Stars')
     expect(story.text()).toContain('spec-driven development (SDD)')
     expect(story.text()).toMatch(/2,?200\+ .+ 950\+/)
